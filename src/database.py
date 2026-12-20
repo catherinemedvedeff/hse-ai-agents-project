@@ -1,7 +1,9 @@
 """Инициализация SQLite и подключение к базе данных магазина."""
 
 import sqlite3
+from datetime import date
 from pathlib import Path
+from typing import Any
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +41,60 @@ def create_database(db_path: str | Path = DB_PATH) -> sqlite3.Connection:
             connection.close()
         if path is not None:
             path.unlink(missing_ok=True)
+        raise
+
+
+def create_eval_database(
+    fixture: list[dict[str, Any]] | None = None,
+) -> sqlite3.Connection:
+    """Создать независимую БД в памяти и применить поправки eval-прогона."""
+    connection = create_database(":memory:")
+    try:
+        if fixture is not None and not isinstance(fixture, list):
+            raise ValueError("Fixture должна быть списком поправок.")
+
+        for patch in fixture or []:
+            if not isinstance(patch, dict) or set(patch) != {"order_id", "set"}:
+                raise ValueError("Поправка должна содержать order_id и set.")
+
+            order_id = patch["order_id"]
+            changes = patch["set"]
+            if not isinstance(order_id, str) or not order_id.strip():
+                raise ValueError("order_id должен быть непустой строкой.")
+            if not isinstance(changes, dict) or not changes:
+                raise ValueError("set должен содержать изменяемые поля.")
+            if set(changes) - {"created_at", "progress_pct"}:
+                raise ValueError("Допустимы только поля created_at и progress_pct.")
+
+            if "created_at" in changes:
+                created_at = changes["created_at"]
+                try:
+                    if date.fromisoformat(created_at).isoformat() != created_at:
+                        raise ValueError
+                except (TypeError, ValueError):
+                    raise ValueError("created_at должна быть датой в формате YYYY-MM-DD.") from None
+
+            if "progress_pct" in changes:
+                progress = changes["progress_pct"]
+                if type(progress) is not int or not 0 <= progress <= 100:
+                    raise ValueError("progress_pct должен быть целым числом от 0 до 100.")
+
+            updated = connection.execute(
+                """
+                UPDATE orders
+                SET created_at = COALESCE(?, created_at),
+                    progress_pct = COALESCE(?, progress_pct)
+                WHERE id = ?
+                """,
+                (changes.get("created_at"), changes.get("progress_pct"), order_id),
+            )
+            if updated.rowcount != 1:
+                raise ValueError(f"Заказ {order_id!r} не найден.")
+
+        connection.commit()
+        return connection
+    except BaseException:
+        connection.close()
         raise
 
 
