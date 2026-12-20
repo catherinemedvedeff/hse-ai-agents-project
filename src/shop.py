@@ -1,7 +1,10 @@
-"""Детерминированные операции чтения данных магазина."""
+"""Детерминированные операции и бизнес-правила магазина."""
 
 import sqlite3
+from datetime import date
 from typing import Any
+
+from .config import SHOP_DATE
 
 
 def _register_casefold(connection: sqlite3.Connection) -> None:
@@ -123,3 +126,78 @@ def find_courses(
         (course_filter,),
     ).fetchall()
     return [dict(row) for row in rows]
+
+
+def check_refund(
+    connection: sqlite3.Connection, customer_id: int, order_id: str
+) -> dict[str, Any]:
+    """Проверить возможность полного возврата без изменения БД."""
+    order = get_order(connection, customer_id, order_id)
+    reason = None
+
+    if order is None:
+        reason = "Заказ не найден."
+    elif order["status"] == "refunded" or order["refund"] is not None:
+        reason = "Возврат по заказу уже оформлен."
+    elif order["status"] != "paid":
+        reason = "Заказ отменён и не оплачен."
+    elif date.fromisoformat(order["course_start_date"]) <= SHOP_DATE:
+        if date.fromisoformat(order["created_at"]) < date(2026, 12, 1):
+            reason = "Курс уже начался, заказ оплачен до 01.12.2026."
+        elif order["progress_pct"] >= 30:
+            reason = "Прогресс прохождения курса составляет 30% или более."
+
+    return {
+        "eligible": reason is None,
+        "refund_amount": order["amount"] if reason is None else None,
+        "reason": reason,
+    }
+
+
+def refund_order(
+    connection: sqlite3.Connection, customer_id: int, order_id: str
+) -> dict[str, Any]:
+    """Атомарно оформить возврат на подключении без активной транзакции."""
+    connection.execute("BEGIN IMMEDIATE")
+    try:
+        decision = check_refund(connection, customer_id, order_id)
+        if not decision["eligible"]:
+            connection.rollback()
+            return {
+                "success": False,
+                "refund_amount": None,
+                "refund_date": None,
+                "reason": decision["reason"],
+            }
+
+        amount = decision["refund_amount"]
+        refund_date = SHOP_DATE.isoformat()
+        inserted = connection.execute(
+            """
+            INSERT INTO refunds (order_id, amount, created_at, reason)
+            VALUES (?, ?, ?, ?)
+            """,
+            (order_id, amount, refund_date, "По запросу покупателя"),
+        )
+        updated = connection.execute(
+            """
+            UPDATE orders
+            SET status = ?
+            WHERE customer_id = ? AND id = ? AND status = ?
+            """,
+            ("refunded", customer_id, order_id, "paid"),
+        )
+        if inserted.rowcount != 1 or updated.rowcount != 1:
+            raise sqlite3.IntegrityError("Не удалось записать возврат и изменить статус заказа.")
+
+        connection.commit()
+    except BaseException:
+        connection.rollback()
+        raise
+
+    return {
+        "success": True,
+        "refund_amount": amount,
+        "refund_date": refund_date,
+        "reason": None,
+    }

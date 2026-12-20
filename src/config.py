@@ -1,10 +1,14 @@
-"""Конфигурация подключения к LLM."""
+"""Конфигурация проекта и подключения к LLM."""
 
 import os
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from dotenv import dotenv_values
+
+
+SHOP_DATE = date(2026, 12, 15)
 
 
 @dataclass(frozen=True)
