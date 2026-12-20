@@ -201,3 +201,72 @@ def refund_order(
         "refund_date": refund_date,
         "reason": None,
     }
+
+
+def check_certificate(
+    connection: sqlite3.Connection, customer_id: int, order_id: str
+) -> dict[str, Any]:
+    """Проверить возможность выдачи сертификата без изменения БД."""
+    order = get_order(connection, customer_id, order_id)
+    already_issued = False
+    issued_at = None
+    reason = None
+
+    if order is None:
+        reason = "Заказ не найден."
+    elif order["certificate"] is not None:
+        already_issued = True
+        issued_at = order["certificate"]["created_at"]
+        reason = "Сертификат уже выдан."
+    elif order["status"] != "paid":
+        reason = "Сертификат выдаётся только по оплаченному заказу."
+    elif order["progress_pct"] < 80:
+        reason = "Прогресс прохождения курса менее 80%."
+
+    return {
+        "eligible": reason is None,
+        "already_issued": already_issued,
+        "issued_at": issued_at,
+        "reason": reason,
+    }
+
+
+def issue_certificate(
+    connection: sqlite3.Connection, customer_id: int, order_id: str
+) -> dict[str, Any]:
+    """Атомарно зарегистрировать выдачу сертификата."""
+    connection.execute("BEGIN IMMEDIATE")
+    try:
+        decision = check_certificate(connection, customer_id, order_id)
+        if not decision["eligible"]:
+            connection.rollback()
+            return {
+                "success": False,
+                "certificate_id": None,
+                "issued_at": decision["issued_at"],
+                "reason": decision["reason"],
+            }
+
+        issued_at = SHOP_DATE.isoformat()
+        inserted = connection.execute(
+            """
+            INSERT INTO certificates (order_id, created_at)
+            VALUES (?, ?)
+            """,
+            (order_id, issued_at),
+        )
+        certificate_id = inserted.lastrowid
+        if inserted.rowcount != 1 or certificate_id is None:
+            raise sqlite3.IntegrityError("Не удалось зарегистрировать выдачу сертификата.")
+
+        connection.commit()
+    except BaseException:
+        connection.rollback()
+        raise
+
+    return {
+        "success": True,
+        "certificate_id": certificate_id,
+        "issued_at": issued_at,
+        "reason": None,
+    }
