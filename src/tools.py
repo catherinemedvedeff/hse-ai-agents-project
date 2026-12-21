@@ -5,7 +5,7 @@ import sqlite3
 from dataclasses import dataclass
 from typing import Any
 
-from . import shop
+from . import rag, shop
 
 
 def _tool_definition(
@@ -103,6 +103,13 @@ TOOL_DEFINITIONS = [
         {"order_id": _ORDER_ID},
         ["order_id"],
     ),
+    _tool_definition(
+        "search_documents",
+        "Найти до трёх релевантных разделов в описаниях курсов и правилах магазина. "
+        "Возвращает путь к документу, заголовок и текст раздела. Идентификация не требуется.",
+        {"query": {"type": "string", "description": "Поисковый запрос с названием курса или темой вопроса."}},
+        ["query"],
+    ),
 ]
 
 _TOOL_SCHEMAS = {
@@ -118,8 +125,9 @@ _TOOL_FUNCTIONS = {
     "refund_order": shop.refund_order,
     "check_certificate": shop.check_certificate,
     "issue_certificate": shop.issue_certificate,
+    "search_documents": rag.search_documents,
 }
-_PUBLIC_TOOLS = {"find_customer", "find_courses"}
+_PUBLIC_TOOLS = {"find_customer", "find_courses", "search_documents"}
 
 
 @dataclass
@@ -184,7 +192,9 @@ def execute_tool(
         if name == "find_customer":
             context.customer_id = None
 
-        if name in _PUBLIC_TOOLS:
+        if name == "search_documents":
+            data = function(**values)
+        elif name in _PUBLIC_TOOLS:
             data = function(context.connection, **values)
         else:
             data = function(context.connection, context.customer_id, **values)

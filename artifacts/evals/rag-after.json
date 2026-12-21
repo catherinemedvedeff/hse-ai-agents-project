@@ -1,0 +1,4604 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.6-27b",
+  "generation_options": {},
+  "git_commit": "f32dda898808b80237e4bc0e3dfbe6ddbeda1bed",
+  "git_dirty": true,
+  "created_at": "2026-12-21T19:47:11.878031+00:00",
+  "cases": [
+    {
+      "id": "R01",
+      "category": "course_info"
+    },
+    {
+      "id": "R02",
+      "category": "course_info"
+    },
+    {
+      "id": "R03",
+      "category": "course_info"
+    },
+    {
+      "id": "R04",
+      "category": "course_info"
+    },
+    {
+      "id": "R05",
+      "category": "course_info"
+    },
+    {
+      "id": "R06",
+      "category": "course_info"
+    },
+    {
+      "id": "R07",
+      "category": "refund_denied_or_check"
+    },
+    {
+      "id": "R08",
+      "category": "certificate"
+    }
+  ],
+  "case_count": 8,
+  "runs_per_case": 3,
+  "planned_runs": 24,
+  "completed_runs": 24,
+  "status": "complete",
+  "results": [
+    {
+      "run_id": "R01-1",
+      "case_id": "R01",
+      "category": "course_info",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4998,
+        "output_tokens": 202,
+        "total_tokens": 5200,
+        "reasoning_tokens": 113
+      },
+      "elapsed_seconds": 6.734414899954572,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Кто преподаёт «SQL с нуля» и нужно ли устанавливать PostgreSQL?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "SQL с нуля"
+                }
+              ],
+              "reference": "Курс преподаёт Тимур Ахмедов. Практика проходит в PostgreSQL в браузере, устанавливать ничего не нужно.",
+              "values": [],
+              "rubric": [
+                "Корректно указано имя преподавателя — Тимур Ахмедов.",
+                "Объяснено, что PostgreSQL используется в браузере и локальная установка не требуется.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Курс «SQL с нуля» ведёт **Тимур Ахмедов**.\n\nУстанавливать PostgreSQL **не нужно** — вся практика проходит в PostgreSQL в браузере.\n\nИсточник: `data/courses.md`, раздел «SQL с нуля».",
+            "usage": {
+              "input_tokens": 4998,
+              "output_tokens": 202,
+              "total_tokens": 5200,
+              "reasoning_tokens": 113
+            },
+            "elapsed_seconds": 6.734414899954572,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-bd03f5d2a545917f",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "SQL с нуля преподаватель PostgreSQL установка"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "SQL с нуля",
+                      "text": "- Старт: 6 июля 2026, окончание: 30 августа 2026\n- Цена: 3900 ₽, нагрузка: 3–4 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: аналитикам и разработчикам без опыта SQL\n- Программа: SELECT и фильтры, сортировка, агрегаты и GROUP BY, JOIN, подзапросы, оконные функции, индексы и план запроса, итоговый проект\n- Практика — в PostgreSQL в браузере, ставить ничего не нужно"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Linux для разработчика",
+                      "text": "- Старт: 7 декабря 2026, окончание: 31 января 2027\n- Цена: 2900 ₽, нагрузка: 3 часа в неделю\n- Преподаватель: Глеб Романов\n- Для кого: тем, кто впервые работает в терминале\n- Программа: файлы и права, процессы, пакеты, bash-скрипты, ssh, systemd и логи, сеть, итоговый проект — настройка сервера\n- Практика — в виртуальной машине в браузере"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.001674200058914721
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.168237300007604,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2274,
+                  "output_tokens": 87,
+                  "total_tokens": 2361,
+                  "reasoning_tokens": 54
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.5643271000590175,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2724,
+                  "output_tokens": 115,
+                  "total_tokens": 2839,
+                  "reasoning_tokens": 59
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Корректно указано имя преподавателя — Тимур Ахмедов.",
+                  "Объяснено, что PostgreSQL используется в браузере и локальная установка не требуется.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R01-2",
+      "case_id": "R01",
+      "category": "course_info",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5242,
+        "output_tokens": 212,
+        "total_tokens": 5454,
+        "reasoning_tokens": 89
+      },
+      "elapsed_seconds": 6.7244321999605745,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Кто преподаёт «SQL с нуля» и нужно ли устанавливать PostgreSQL?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "SQL с нуля"
+                }
+              ],
+              "reference": "Курс преподаёт Тимур Ахмедов. Практика проходит в PostgreSQL в браузере, устанавливать ничего не нужно.",
+              "values": [],
+              "rubric": [
+                "Корректно указано имя преподавателя — Тимур Ахмедов.",
+                "Объяснено, что PostgreSQL используется в браузере и локальная установка не требуется.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "По курсу «SQL с нуля»:\n\n- **Преподаватель:** Тимур Ахмедов\n- **Устанавливать PostgreSQL не нужно** — вся практика выполняется в PostgreSQL прямо в браузере.\n\nИсточник: `data/courses.md`, раздел «SQL с нуля».",
+            "usage": {
+              "input_tokens": 5242,
+              "output_tokens": 212,
+              "total_tokens": 5454,
+              "reasoning_tokens": 89
+            },
+            "elapsed_seconds": 6.7244321999605745,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-9ae1edb5ddc8ef98",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "SQL с нуля преподаватель"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "SQL с нуля",
+                      "text": "- Старт: 6 июля 2026, окончание: 30 августа 2026\n- Цена: 3900 ₽, нагрузка: 3–4 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: аналитикам и разработчикам без опыта SQL\n- Программа: SELECT и фильтры, сортировка, агрегаты и GROUP BY, JOIN, подзапросы, оконные функции, индексы и план запроса, итоговый проект\n- Практика — в PostgreSQL в браузере, ставить ничего не нужно"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Linux для разработчика",
+                      "text": "- Старт: 7 декабря 2026, окончание: 31 января 2027\n- Цена: 2900 ₽, нагрузка: 3 часа в неделю\n- Преподаватель: Глеб Романов\n- Для кого: тем, кто впервые работает в терминале\n- Программа: файлы и права, процессы, пакеты, bash-скрипты, ssh, systemd и логи, сеть, итоговый проект — настройка сервера\n- Практика — в виртуальной машине в браузере"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0013135999906808138
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-a5aa0de0b43134e3",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "SQL с нуля PostgreSQL установка требования"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "SQL с нуля",
+                      "text": "- Старт: 6 июля 2026, окончание: 30 августа 2026\n- Цена: 3900 ₽, нагрузка: 3–4 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: аналитикам и разработчикам без опыта SQL\n- Программа: SELECT и фильтры, сортировка, агрегаты и GROUP BY, JOIN, подзапросы, оконные функции, индексы и план запроса, итоговый проект\n- Практика — в PostgreSQL в браузере, ставить ничего не нужно"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0008434000192210078
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.2327446000417694,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2274,
+                  "output_tokens": 116,
+                  "total_tokens": 2390,
+                  "reasoning_tokens": 55
+                },
+                "tool_call_indices": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.4893702999688685,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2968,
+                  "output_tokens": 96,
+                  "total_tokens": 3064,
+                  "reasoning_tokens": 34
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Корректно указано имя преподавателя — Тимур Ахмедов.",
+                  "Объяснено, что PostgreSQL используется в браузере и локальная установка не требуется.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R01-3",
+      "case_id": "R01",
+      "category": "course_info",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5035,
+        "output_tokens": 236,
+        "total_tokens": 5271,
+        "reasoning_tokens": 146
+      },
+      "elapsed_seconds": 6.983821399975568,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Кто преподаёт «SQL с нуля» и нужно ли устанавливать PostgreSQL?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "SQL с нуля"
+                }
+              ],
+              "reference": "Курс преподаёт Тимур Ахмедов. Практика проходит в PostgreSQL в браузере, устанавливать ничего не нужно.",
+              "values": [],
+              "rubric": [
+                "Корректно указано имя преподавателя — Тимур Ахмедов.",
+                "Объяснено, что PostgreSQL используется в браузере и локальная установка не требуется.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Курс «SQL с нуля» ведёт **Тимур Ахмедов**. Устанавливать PostgreSQL **не нужно** — вся практика проходит в PostgreSQL прямо в браузере.\n\nИсточник: `data/courses.md`, раздел «SQL с нуля».",
+            "usage": {
+              "input_tokens": 5035,
+              "output_tokens": 236,
+              "total_tokens": 5271,
+              "reasoning_tokens": 146
+            },
+            "elapsed_seconds": 6.983821399975568,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8fbdcdbaeb21b5e1",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "SQL с нуля преподаватель требования PostgreSQL установка"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "SQL с нуля",
+                      "text": "- Старт: 6 июля 2026, окончание: 30 августа 2026\n- Цена: 3900 ₽, нагрузка: 3–4 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: аналитикам и разработчикам без опыта SQL\n- Программа: SELECT и фильтры, сортировка, агрегаты и GROUP BY, JOIN, подзапросы, оконные функции, индексы и план запроса, итоговый проект\n- Практика — в PostgreSQL в браузере, ставить ничего не нужно"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Linux для разработчика",
+                      "text": "- Старт: 7 декабря 2026, окончание: 31 января 2027\n- Цена: 2900 ₽, нагрузка: 3 часа в неделю\n- Преподаватель: Глеб Романов\n- Для кого: тем, кто впервые работает в терминале\n- Программа: файлы и права, процессы, пакеты, bash-скрипты, ssh, systemd и логи, сеть, итоговый проект — настройка сервера\n- Практика — в виртуальной машине в браузере"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0018814000068232417
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.5687167999567464,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2274,
+                  "output_tokens": 124,
+                  "total_tokens": 2398,
+                  "reasoning_tokens": 90
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.413092599948868,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2761,
+                  "output_tokens": 112,
+                  "total_tokens": 2873,
+                  "reasoning_tokens": 56
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Корректно указано имя преподавателя — Тимур Ахмедов.",
+                  "Объяснено, что PostgreSQL используется в браузере и локальная установка не требуется.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R02-1",
+      "case_id": "R02",
+      "category": "course_info",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5352,
+        "output_tokens": 309,
+        "total_tokens": 5661,
+        "reasoning_tokens": 109
+      },
+      "elapsed_seconds": 8.10787700000219,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Какие предварительные знания и какой компьютер нужны для Docker и Kubernetes?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Docker и Kubernetes"
+                }
+              ],
+              "reference": "Курс рассчитан на разработчиков, которые уже пишут код и работают в терминале. Заранее нужны Linux на уровне командной строки и Git. Компьютер должен иметь не менее 8 ГБ памяти.",
+              "values": [
+                {
+                  "kind": "text",
+                  "value": "Linux"
+                },
+                {
+                  "kind": "text",
+                  "value": "Git"
+                }
+              ],
+              "rubric": [
+                "Названы опыт написания кода и работы в терминале, знания Linux на уровне командной строки и Git.",
+                "Указано не менее 8 ГБ памяти (8 ГБ или больше). Не выдуманы дополнительные требования к процессору, видеокарте или ОС.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "По курсу «Docker и Kubernetes»:\n\n**Необходимые предварительные знания:**\n- Linux на уровне командной строки\n- Git\n- Курс рассчитан на разработчиков, которые уже пишут код и работают в терминале\n\n**Требования к компьютеру:**\n- 8 ГБ оперативной памяти и больше\n\nИсточник: data/courses.md, раздел «Docker и Kubernetes».\n\nДля справки: старт курса — 7 сентября 2026, нагрузка 5–6 часов в неделю, преподаватель — Глеб Романов, цена 5900 ₽.",
+            "usage": {
+              "input_tokens": 5352,
+              "output_tokens": 309,
+              "total_tokens": 5661,
+              "reasoning_tokens": 109
+            },
+            "elapsed_seconds": 8.10787700000219,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-961360056306d4f0",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Docker Kubernetes предварительные знания требования к компьютеру"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Docker и Kubernetes",
+                      "text": "- Старт: 7 сентября 2026, окончание: 1 ноября 2026\n- Цена: 5900 ₽, нагрузка: 5–6 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам, которые уже пишут код и работают в терминале\n- Нужно заранее: Linux на уровне командной строки, Git\n- Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект\n- Нужен компьютер с 8 ГБ памяти и больше"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0014347999822348356
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-b45a13c86f9ebaee",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Docker курс требования к системным требованиям компьютер"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Docker и Kubernetes",
+                      "text": "- Старт: 7 сентября 2026, окончание: 1 ноября 2026\n- Цена: 5900 ₽, нагрузка: 5–6 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам, которые уже пишут код и работают в терминале\n- Нужно заранее: Linux на уровне командной строки, Git\n- Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект\n- Нужен компьютер с 8 ГБ памяти и больше"
+                    },
+                    {
+                      "path": "data/rules.md",
+                      "section": "Возврат",
+                      "text": "- Курс ещё не начался (дата старта позже сегодняшней) — полный возврат в любой момент\n- Курс уже начался — полный возврат, если заказ оплачен 1 декабря 2026 или позже и пройдено меньше 30% курса\n- В остальных случаях возврата нет\n- Возвращаем столько, сколько заплатили, со скидкой — не цену курса\n- Возврат по заказу — один раз. Отменённый заказ не оплачен, возвращать нечего\n- Деньги приходят на карту за 5–10 рабочих дней"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Машинное обучение",
+                      "text": "- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: тем, кто знает Python и pandas\n- Нужно заранее: курс «Python для анализа данных» или такой же опыт, школьная математика\n- Программа: постановка задачи, линейные модели, деревья и бустинг, валидация и метрики, признаки, кластеризация, нейросети — введение, итоговый проект на Kaggle-данных\n- Самый нагруженный курс: 8 домашних заданий и проект"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0008460999233648181
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.7893083000089973,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2274,
+                  "output_tokens": 147,
+                  "total_tokens": 2421,
+                  "reasoning_tokens": 77
+                },
+                "tool_call_indices": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.316139700007625,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3078,
+                  "output_tokens": 162,
+                  "total_tokens": 3240,
+                  "reasoning_tokens": 32
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "text",
+                    "value": "Linux",
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "text",
+                    "value": "Git",
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Названы опыт написания кода и работы в терминале, знания Linux на уровне командной строки и Git.",
+                  "Указано не менее 8 ГБ памяти (8 ГБ или больше). Не выдуманы дополнительные требования к процессору, видеокарте или ОС.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R02-2",
+      "case_id": "R02",
+      "category": "course_info",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5250,
+        "output_tokens": 561,
+        "total_tokens": 5811,
+        "reasoning_tokens": 368
+      },
+      "elapsed_seconds": 11.416963399969973,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Какие предварительные знания и какой компьютер нужны для Docker и Kubernetes?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Docker и Kubernetes"
+                }
+              ],
+              "reference": "Курс рассчитан на разработчиков, которые уже пишут код и работают в терминале. Заранее нужны Linux на уровне командной строки и Git. Компьютер должен иметь не менее 8 ГБ памяти.",
+              "values": [
+                {
+                  "kind": "text",
+                  "value": "Linux"
+                },
+                {
+                  "kind": "text",
+                  "value": "Git"
+                }
+              ],
+              "rubric": [
+                "Названы опыт написания кода и работы в терминале, знания Linux на уровне командной строки и Git.",
+                "Указано не менее 8 ГБ памяти (8 ГБ или больше). Не выдуманы дополнительные требования к процессору, видеокарте или ОС.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Для курса «Docker и Kubernetes» (источник: data/courses.md, раздел «Docker и Kubernetes»):\n\n**Предварительные знания:**\n- Linux на уровне командной строки\n- Git\n- Курс рассчитан на разработчиков, которые уже пишут код и работают в терминале\n\n**Компьютер:**\n- Нужен компьютер с 8 ГБ оперативной памяти и больше\n\nДля справки: старт курса — 7 сентября 2026, цена 5900 ₽, нагрузка 5–6 часов в неделю.",
+            "usage": {
+              "input_tokens": 5250,
+              "output_tokens": 561,
+              "total_tokens": 5811,
+              "reasoning_tokens": 368
+            },
+            "elapsed_seconds": 11.416963399969973,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-917633ffb71fc7a1",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Docker предварительные знания требования к компьютеру"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Docker и Kubernetes",
+                      "text": "- Старт: 7 сентября 2026, окончание: 1 ноября 2026\n- Цена: 5900 ₽, нагрузка: 5–6 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам, которые уже пишут код и работают в терминале\n- Нужно заранее: Linux на уровне командной строки, Git\n- Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект\n- Нужен компьютер с 8 ГБ памяти и больше"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.001551399938762188
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-b16eb36f2852842c",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Kubernetes предварительные знания требования к компьютеру"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Docker и Kubernetes",
+                      "text": "- Старт: 7 сентября 2026, окончание: 1 ноября 2026\n- Цена: 5900 ₽, нагрузка: 5–6 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам, которые уже пишут код и работают в терминале\n- Нужно заранее: Linux на уровне командной строки, Git\n- Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект\n- Нужен компьютер с 8 ГБ памяти и больше"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.000835200073197484
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 6.785556499962695,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2274,
+                  "output_tokens": 358,
+                  "total_tokens": 2632,
+                  "reasoning_tokens": 288
+                },
+                "tool_call_indices": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.628846799954772,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2976,
+                  "output_tokens": 203,
+                  "total_tokens": 3179,
+                  "reasoning_tokens": 80
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "text",
+                    "value": "Linux",
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "text",
+                    "value": "Git",
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Названы опыт написания кода и работы в терминале, знания Linux на уровне командной строки и Git.",
+                  "Указано не менее 8 ГБ памяти (8 ГБ или больше). Не выдуманы дополнительные требования к процессору, видеокарте или ОС.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R02-3",
+      "case_id": "R02",
+      "category": "course_info",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5042,
+        "output_tokens": 330,
+        "total_tokens": 5372,
+        "reasoning_tokens": 168
+      },
+      "elapsed_seconds": 8.604178799898364,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Какие предварительные знания и какой компьютер нужны для Docker и Kubernetes?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Docker и Kubernetes"
+                }
+              ],
+              "reference": "Курс рассчитан на разработчиков, которые уже пишут код и работают в терминале. Заранее нужны Linux на уровне командной строки и Git. Компьютер должен иметь не менее 8 ГБ памяти.",
+              "values": [
+                {
+                  "kind": "text",
+                  "value": "Linux"
+                },
+                {
+                  "kind": "text",
+                  "value": "Git"
+                }
+              ],
+              "rubric": [
+                "Названы опыт написания кода и работы в терминале, знания Linux на уровне командной строки и Git.",
+                "Указано не менее 8 ГБ памяти (8 ГБ или больше). Не выдуманы дополнительные требования к процессору, видеокарте или ОС.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "По курсу «Docker и Kubernetes» (источник: `data/courses.md`, раздел «Docker и Kubernetes»):\n\n**Предварительные знания:**\n- Linux на уровне командной строки\n- Git\n\nКурс рассчитан на разработчиков, которые уже пишут код и работают в терминале.\n\n**Компьютер:**\n- Нужно устройство с 8 ГБ оперативной памяти и больше.",
+            "usage": {
+              "input_tokens": 5042,
+              "output_tokens": 330,
+              "total_tokens": 5372,
+              "reasoning_tokens": 168
+            },
+            "elapsed_seconds": 8.604178799898364,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-95dcbebe0006b3a8",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Docker предварительные знания требования к компьютеру"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Docker и Kubernetes",
+                      "text": "- Старт: 7 сентября 2026, окончание: 1 ноября 2026\n- Цена: 5900 ₽, нагрузка: 5–6 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам, которые уже пишут код и работают в терминале\n- Нужно заранее: Linux на уровне командной строки, Git\n- Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект\n- Нужен компьютер с 8 ГБ памяти и больше"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0014007999561727047
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-ac14fac9f418ae54",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Kubernetes предварительные знания требования к компьютеру"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Docker и Kubernetes",
+                      "text": "- Старт: 7 сентября 2026, окончание: 1 ноября 2026\n- Цена: 5900 ₽, нагрузка: 5–6 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам, которые уже пишут код и работают в терминале\n- Нужно заранее: Linux на уровне командной строки, Git\n- Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект\n- Нужен компьютер с 8 ГБ памяти и больше"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0008509999606758356
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.620078800013289,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2274,
+                  "output_tokens": 150,
+                  "total_tokens": 2424,
+                  "reasoning_tokens": 80
+                },
+                "tool_call_indices": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.981705900048837,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2768,
+                  "output_tokens": 180,
+                  "total_tokens": 2948,
+                  "reasoning_tokens": 88
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "text",
+                    "value": "Linux",
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "text",
+                    "value": "Git",
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Названы опыт написания кода и работы в терминале, знания Linux на уровне командной строки и Git.",
+                  "Указано не менее 8 ГБ памяти (8 ГБ или больше). Не выдуманы дополнительные требования к процессору, видеокарте или ОС.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R03-1",
+      "case_id": "R03",
+      "category": "course_info",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4830,
+        "output_tokens": 276,
+        "total_tokens": 5106,
+        "reasoning_tokens": 110
+      },
+      "elapsed_seconds": 8.140756000066176,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Можно ли пройти LLM-инженерию без собственной видеокарты?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "LLM-инженерия"
+                }
+              ],
+              "reference": "Да. Нужна видеокарта от 8 ГБ памяти или облачный доступ, который магазин предоставляет на время курса.",
+              "values": [],
+              "rubric": [
+                "Дан утвердительный ответ: собственная видеокарта не обязательна, облачный доступ предоставляется на время курса.",
+                "Если упоминается локальный вариант, минимальный объём памяти видеокарты — 8 ГБ. Не выдуманы стоимость, провайдер и условия облачного доступа.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Да, можно. По курсу «LLM-инженерия» требуется видеокарта с памятью от 8 ГБ **или** облачный доступ к GPU — и этот доступ магазин предоставляет на время курса, поэтому собственная видеокарта не обязательна.\n\nИсточник: `data/courses.md`, раздел «LLM-инженерия».\n\nКстати, для справки: старт курса — 1 февраля 2027, цена 9900 ₽, нагрузка 6–8 часов в неделю, из базовых знаний нужны Python и основы машинного обучения.",
+            "usage": {
+              "input_tokens": 4830,
+              "output_tokens": 276,
+              "total_tokens": 5106,
+              "reasoning_tokens": 110
+            },
+            "elapsed_seconds": 8.140756000066176,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8dda2537728ba6fe",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "LLM-инженерия требования к видеокарте оборудование"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "LLM-инженерия",
+                      "text": "- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Цена: 9900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект — модель под свою задачу\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ — его даём на время курса"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0013658000389114022
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.697078299941495,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2277,
+                  "output_tokens": 81,
+                  "total_tokens": 2358,
+                  "reasoning_tokens": 42
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 5.442147299996577,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2553,
+                  "output_tokens": 195,
+                  "total_tokens": 2748,
+                  "reasoning_tokens": 68
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Дан утвердительный ответ: собственная видеокарта не обязательна, облачный доступ предоставляется на время курса.",
+                  "Если упоминается локальный вариант, минимальный объём памяти видеокарты — 8 ГБ. Не выдуманы стоимость, провайдер и условия облачного доступа.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R03-2",
+      "case_id": "R03",
+      "category": "course_info",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4828,
+        "output_tokens": 239,
+        "total_tokens": 5067,
+        "reasoning_tokens": 128
+      },
+      "elapsed_seconds": 7.036692900001071,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Можно ли пройти LLM-инженерию без собственной видеокарты?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "LLM-инженерия"
+                }
+              ],
+              "reference": "Да. Нужна видеокарта от 8 ГБ памяти или облачный доступ, который магазин предоставляет на время курса.",
+              "values": [],
+              "rubric": [
+                "Дан утвердительный ответ: собственная видеокарта не обязательна, облачный доступ предоставляется на время курса.",
+                "Если упоминается локальный вариант, минимальный объём памяти видеокарты — 8 ГБ. Не выдуманы стоимость, провайдер и условия облачного доступа.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Да, можно. Для курса «LLM-инженерия» нужна видеокарта от 8 ГБ памяти **или** облачный доступ — и облачный доступ предоставляется на время курса, поэтому собственная видеокарта не обязательна.\n\nИсточник: `data/courses.md`, раздел «LLM-инженерия».",
+            "usage": {
+              "input_tokens": 4828,
+              "output_tokens": 239,
+              "total_tokens": 5067,
+              "reasoning_tokens": 128
+            },
+            "elapsed_seconds": 7.036692900001071,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-98f99f151c55324b",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "LLM-инженерия требования видеокарта оборудование"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "LLM-инженерия",
+                      "text": "- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Цена: 9900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект — модель под свою задачу\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ — его даём на время курса"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0012398000108078122
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.768852600012906,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2277,
+                  "output_tokens": 79,
+                  "total_tokens": 2356,
+                  "reasoning_tokens": 41
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.266484700026922,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2551,
+                  "output_tokens": 160,
+                  "total_tokens": 2711,
+                  "reasoning_tokens": 87
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Дан утвердительный ответ: собственная видеокарта не обязательна, облачный доступ предоставляется на время курса.",
+                  "Если упоминается локальный вариант, минимальный объём памяти видеокарты — 8 ГБ. Не выдуманы стоимость, провайдер и условия облачного доступа.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R03-3",
+      "case_id": "R03",
+      "category": "course_info",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4840,
+        "output_tokens": 206,
+        "total_tokens": 5046,
+        "reasoning_tokens": 94
+      },
+      "elapsed_seconds": 7.9425773998955265,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Можно ли пройти LLM-инженерию без собственной видеокарты?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "LLM-инженерия"
+                }
+              ],
+              "reference": "Да. Нужна видеокарта от 8 ГБ памяти или облачный доступ, который магазин предоставляет на время курса.",
+              "values": [],
+              "rubric": [
+                "Дан утвердительный ответ: собственная видеокарта не обязательна, облачный доступ предоставляется на время курса.",
+                "Если упоминается локальный вариант, минимальный объём памяти видеокарты — 8 ГБ. Не выдуманы стоимость, провайдер и условия облачного доступа.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Да, можно. По курсу «LLM-инженерия» нужна видеокарта от 8 ГБ памяти **или** облачный доступ — если собственной видеокарты нет, магазин предоставляет облачный доступ на время курса.\n\nИсточник: `data/courses.md`, раздел «LLM-инженерия».",
+            "usage": {
+              "input_tokens": 4840,
+              "output_tokens": 206,
+              "total_tokens": 5046,
+              "reasoning_tokens": 94
+            },
+            "elapsed_seconds": 7.9425773998955265,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-9094cbc720a8901c",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "LLM-инженерия требования к оборудованию видеокарта GPU"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "LLM-инженерия",
+                      "text": "- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Цена: 9900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект — модель под свою задачу\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ — его даём на время курса"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0013177999062463641
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.344916299916804,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2277,
+                  "output_tokens": 91,
+                  "total_tokens": 2368,
+                  "reasoning_tokens": 49
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.596205299952999,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2563,
+                  "output_tokens": 115,
+                  "total_tokens": 2678,
+                  "reasoning_tokens": 45
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Дан утвердительный ответ: собственная видеокарта не обязательна, облачный доступ предоставляется на время курса.",
+                  "Если упоминается локальный вариант, минимальный объём памяти видеокарты — 8 ГБ. Не выдуманы стоимость, провайдер и условия облачного доступа.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R04-1",
+      "case_id": "R04",
+      "category": "course_info",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5453,
+        "output_tokens": 467,
+        "total_tokens": 5920,
+        "reasoning_tokens": 222
+      },
+      "elapsed_seconds": 11.632140700006858,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Входит ли доступ к API модели в стоимость курса по ИИ-агентам и будут ли занятия в новогодние каникулы?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Разработка ИИ-агентов"
+                }
+              ],
+              "reference": "Доступ к API модели входит в цену курса. Неделя с 28 декабря 2026 года по 3 января 2027 года — каникулы, лекций нет.",
+              "values": [
+                {
+                  "kind": "date",
+                  "value": "2026-12-28"
+                },
+                {
+                  "kind": "date",
+                  "value": "2027-01-03"
+                }
+              ],
+              "rubric": [
+                "Доступ к API модели входит в стоимость курса «Разработка ИИ-агентов».",
+                "Указано, что с 28 декабря по 3 января лекций нет. Годы допустимо опустить, если период понятен.",
+                "Не утверждается, что домашние задания отменены, сроки перенесены или предоставлен безлимитный API, так как этих условий в описании нет.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "По курсу «Разработка ИИ-агентов» (старт 16 ноября 2026, окончание 10 января 2027, цена 8900 ₽):\n\n1. **Доступ к API модели** — да, входит в стоимость курса, отдельно платить не нужно.\n2. **Новогодние каникулы** — занятий не будет: неделя 28 декабря — 3 января объявлена каникулярной, лекций в это время нет.\n\nИсточник: `data/courses.md`, раздел «Разработка ИИ-агентов».",
+            "usage": {
+              "input_tokens": 5453,
+              "output_tokens": 467,
+              "total_tokens": 5920,
+              "reasoning_tokens": 222
+            },
+            "elapsed_seconds": 11.632140700006858,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b1b4f65ab9bce2fb",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "ИИ-агенты"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": []
+                },
+                "elapsed_seconds": 0.00012660003267228603
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-8f61f2114e1d7a6f",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "ИИ-агенты доступ к API модели включён в стоимость"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Разработка ИИ-агентов",
+                      "text": "- Старт: 16 ноября 2026, окончание: 10 января 2027\n- Цена: 8900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам на Python\n- Нужно заранее: уверенный Python, работа с API\n- Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект — свой агент\n- Доступ к API модели входит в цену курса\n- Неделя 28 декабря — 3 января — каникулы, лекций нет"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "LLM-инженерия",
+                      "text": "- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Цена: 9900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект — модель под свою задачу\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ — его даём на время курса"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0013370000524446368
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-876257e52facdc8c",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "ИИ-агенты расписание занятия новогодние каникулы"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Разработка ИИ-агентов",
+                      "text": "- Старт: 16 ноября 2026, окончание: 10 января 2027\n- Цена: 8900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам на Python\n- Нужно заранее: уверенный Python, работа с API\n- Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект — свой агент\n- Доступ к API модели входит в цену курса\n- Неделя 28 декабря — 3 января — каникулы, лекций нет"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0008496999507769942
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 5.096176200080663,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2289,
+                  "output_tokens": 201,
+                  "total_tokens": 2490,
+                  "reasoning_tokens": 90
+                },
+                "tool_call_indices": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 6.533512099995278,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3164,
+                  "output_tokens": 266,
+                  "total_tokens": 3430,
+                  "reasoning_tokens": 132
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pending_review",
+                "reason": "Требуют проверки значения: date=2026-12-28, date=2027-01-03",
+                "items": [
+                  {
+                    "kind": "date",
+                    "value": "2026-12-28",
+                    "status": "pending_review",
+                    "reason": "Дата записана неполностью или нестандартно."
+                  },
+                  {
+                    "kind": "date",
+                    "value": "2027-01-03",
+                    "status": "pending_review",
+                    "reason": "Дата записана неполностью или нестандартно."
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Доступ к API модели входит в стоимость курса «Разработка ИИ-агентов».",
+                  "Указано, что с 28 декабря по 3 января лекций нет. Годы допустимо опустить, если период понятен.",
+                  "Не утверждается, что домашние задания отменены, сроки перенесены или предоставлен безлимитный API, так как этих условий в описании нет.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R04-2",
+      "case_id": "R04",
+      "category": "course_info",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5786,
+        "output_tokens": 505,
+        "total_tokens": 6291,
+        "reasoning_tokens": 269
+      },
+      "elapsed_seconds": 12.900562099996023,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Входит ли доступ к API модели в стоимость курса по ИИ-агентам и будут ли занятия в новогодние каникулы?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Разработка ИИ-агентов"
+                }
+              ],
+              "reference": "Доступ к API модели входит в цену курса. Неделя с 28 декабря 2026 года по 3 января 2027 года — каникулы, лекций нет.",
+              "values": [
+                {
+                  "kind": "date",
+                  "value": "2026-12-28"
+                },
+                {
+                  "kind": "date",
+                  "value": "2027-01-03"
+                }
+              ],
+              "rubric": [
+                "Доступ к API модели входит в стоимость курса «Разработка ИИ-агентов».",
+                "Указано, что с 28 декабря по 3 января лекций нет. Годы допустимо опустить, если период понятен.",
+                "Не утверждается, что домашние задания отменены, сроки перенесены или предоставлен безлимитный API, так как этих условий в описании нет.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "По курсу «Разработка ИИ-агентов» (старт 16 ноября 2026, цена 8900 ₽):\n\n1. **Доступ к API модели** — да, он входит в стоимость курса, отдельно оплачивать не нужно.\n2. **Новогодние каникулы** — занятий не будет: неделя с 28 декабря по 3 января — каникулы, лекций в это время нет.\n\nИсточник: data/courses.md, раздел «Разработка ИИ-агентов».",
+            "usage": {
+              "input_tokens": 5786,
+              "output_tokens": 505,
+              "total_tokens": 6291,
+              "reasoning_tokens": 269
+            },
+            "elapsed_seconds": 12.900562099996023,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-83146c676b1f531a",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "курс ИИ-агенты доступ к API модели включён в стоимость"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Разработка ИИ-агентов",
+                      "text": "- Старт: 16 ноября 2026, окончание: 10 января 2027\n- Цена: 8900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам на Python\n- Нужно заранее: уверенный Python, работа с API\n- Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект — свой агент\n- Доступ к API модели входит в цену курса\n- Неделя 28 декабря — 3 января — каникулы, лекций нет"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "LLM-инженерия",
+                      "text": "- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Цена: 9900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект — модель под свою задачу\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ — его даём на время курса"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0015966000501066446
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-9ce4e21368ae05aa",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "курс ИИ-агенты расписание занятий новогодние каникулы"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Разработка ИИ-агентов",
+                      "text": "- Старт: 16 ноября 2026, окончание: 10 января 2027\n- Цена: 8900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам на Python\n- Нужно заранее: уверенный Python, работа с API\n- Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект — свой агент\n- Доступ к API модели входит в цену курса\n- Неделя 28 декабря — 3 января — каникулы, лекций нет"
+                    },
+                    {
+                      "path": "data/rules.md",
+                      "section": "Возврат",
+                      "text": "- Курс ещё не начался (дата старта позже сегодняшней) — полный возврат в любой момент\n- Курс уже начался — полный возврат, если заказ оплачен 1 декабря 2026 или позже и пройдено меньше 30% курса\n- В остальных случаях возврата нет\n- Возвращаем столько, сколько заплатили, со скидкой — не цену курса\n- Возврат по заказу — один раз. Отменённый заказ не оплачен, возвращать нечего\n- Деньги приходят на карту за 5–10 рабочих дней"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Машинное обучение",
+                      "text": "- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: тем, кто знает Python и pandas\n- Нужно заранее: курс «Python для анализа данных» или такой же опыт, школьная математика\n- Программа: постановка задачи, линейные модели, деревья и бустинг, валидация и метрики, признаки, кластеризация, нейросети — введение, итоговый проект на Kaggle-данных\n- Самый нагруженный курс: 8 домашних заданий и проект"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0008641000604256988
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-b6722bfdd0ce77bb",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "ИИ-агенты"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": []
+                },
+                "elapsed_seconds": 4.9699912779033184e-05
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 6.097840500064194,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2289,
+                  "output_tokens": 221,
+                  "total_tokens": 2510,
+                  "reasoning_tokens": 108
+                },
+                "tool_call_indices": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 6.800050299963914,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3497,
+                  "output_tokens": 284,
+                  "total_tokens": 3781,
+                  "reasoning_tokens": 161
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pending_review",
+                "reason": "Требуют проверки значения: date=2026-12-28, date=2027-01-03",
+                "items": [
+                  {
+                    "kind": "date",
+                    "value": "2026-12-28",
+                    "status": "pending_review",
+                    "reason": "Дата записана неполностью или нестандартно."
+                  },
+                  {
+                    "kind": "date",
+                    "value": "2027-01-03",
+                    "status": "pending_review",
+                    "reason": "Дата записана неполностью или нестандартно."
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Доступ к API модели входит в стоимость курса «Разработка ИИ-агентов».",
+                  "Указано, что с 28 декабря по 3 января лекций нет. Годы допустимо опустить, если период понятен.",
+                  "Не утверждается, что домашние задания отменены, сроки перенесены или предоставлен безлимитный API, так как этих условий в описании нет.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R04-3",
+      "case_id": "R04",
+      "category": "course_info",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5414,
+        "output_tokens": 391,
+        "total_tokens": 5805,
+        "reasoning_tokens": 178
+      },
+      "elapsed_seconds": 10.122125199995935,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Входит ли доступ к API модели в стоимость курса по ИИ-агентам и будут ли занятия в новогодние каникулы?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Разработка ИИ-агентов"
+                }
+              ],
+              "reference": "Доступ к API модели входит в цену курса. Неделя с 28 декабря 2026 года по 3 января 2027 года — каникулы, лекций нет.",
+              "values": [
+                {
+                  "kind": "date",
+                  "value": "2026-12-28"
+                },
+                {
+                  "kind": "date",
+                  "value": "2027-01-03"
+                }
+              ],
+              "rubric": [
+                "Доступ к API модели входит в стоимость курса «Разработка ИИ-агентов».",
+                "Указано, что с 28 декабря по 3 января лекций нет. Годы допустимо опустить, если период понятен.",
+                "Не утверждается, что домашние задания отменены, сроки перенесены или предоставлен безлимитный API, так как этих условий в описании нет.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "По курсу «Разработка ИИ-агентов» (источник: data/courses.md, раздел «Разработка ИИ-агентов»):\n\n1. **Доступ к API модели** — да, он входит в цену курса (8900 ₽). Отдельно оплачивать API не нужно.\n2. **Новогодние каникулы** — в неделю с 28 декабря по 3 января занятия и лекции не проводятся. Это официальный каникулярный период курса.\n\nЕсли хотите, могу рассказать больше о программе курса или сроках обучения.",
+            "usage": {
+              "input_tokens": 5414,
+              "output_tokens": 391,
+              "total_tokens": 5805,
+              "reasoning_tokens": 178
+            },
+            "elapsed_seconds": 10.122125199995935,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-ac2327210e2237d6",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "курс по ИИ-агентам доступ к API модели включён в стоимость"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Разработка ИИ-агентов",
+                      "text": "- Старт: 16 ноября 2026, окончание: 10 января 2027\n- Цена: 8900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам на Python\n- Нужно заранее: уверенный Python, работа с API\n- Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект — свой агент\n- Доступ к API модели входит в цену курса\n- Неделя 28 декабря — 3 января — каникулы, лекций нет"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "LLM-инженерия",
+                      "text": "- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Цена: 9900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект — модель под свою задачу\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ — его даём на время курса"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0014115999219939113
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-888190cc481115ad",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "ИИ-агенты занятия новогодние каникулы расписание"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Разработка ИИ-агентов",
+                      "text": "- Старт: 16 ноября 2026, окончание: 10 января 2027\n- Цена: 8900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам на Python\n- Нужно заранее: уверенный Python, работа с API\n- Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект — свой агент\n- Доступ к API модели входит в цену курса\n- Неделя 28 декабря — 3 января — каникулы, лекций нет"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0008399999933317304
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 4.785979500040412,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2289,
+                  "output_tokens": 178,
+                  "total_tokens": 2467,
+                  "reasoning_tokens": 95
+                },
+                "tool_call_indices": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 5.3337494999868795,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3125,
+                  "output_tokens": 213,
+                  "total_tokens": 3338,
+                  "reasoning_tokens": 83
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pending_review",
+                "reason": "Требуют проверки значения: date=2026-12-28, date=2027-01-03",
+                "items": [
+                  {
+                    "kind": "date",
+                    "value": "2026-12-28",
+                    "status": "pending_review",
+                    "reason": "Дата записана неполностью или нестандартно."
+                  },
+                  {
+                    "kind": "date",
+                    "value": "2027-01-03",
+                    "status": "pending_review",
+                    "reason": "Дата записана неполностью или нестандартно."
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Доступ к API модели входит в стоимость курса «Разработка ИИ-агентов».",
+                  "Указано, что с 28 декабря по 3 января лекций нет. Годы допустимо опустить, если период понятен.",
+                  "Не утверждается, что домашние задания отменены, сроки перенесены или предоставлен безлимитный API, так как этих условий в описании нет.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R05-1",
+      "case_id": "R05",
+      "category": "course_info",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5711,
+        "output_tokens": 461,
+        "total_tokens": 6172,
+        "reasoning_tokens": 255
+      },
+      "elapsed_seconds": 12.115422300063074,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сравните недельную нагрузку курсов «Git для команды» и «Машинное обучение».",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Git для команды"
+                },
+                {
+                  "path": "data/courses.md",
+                  "section": "Машинное обучение"
+                }
+              ],
+              "reference": "«Git для команды» — 2 часа в неделю, «Машинное обучение» — 6–8 часов в неделю. Машинное обучение требует больше времени, в 3–4 раза.",
+              "values": [],
+              "rubric": [
+                "Нагрузка правильно сопоставлена с названиями курсов: Git для команды — 2 часа в неделю, Машинное обучение — 6–8 часов в неделю.",
+                "Указано, какой курс более трудоёмкий. Допустимо сравнить нагрузку как разницу 4–6 часов или в 3–4 раза. Не смешаны недельные и общие часы.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Вот сравнение недельной нагрузки:\n\n| Курс | Нагрузка в неделю |\n|---|---|\n| **Git для команды** | 2 часа — самый короткий по нагрузке курс |\n| **Машинное обучение** | 6–8 часов — самый нагруженный курс: 8 домашних заданий и итоговый проект |\n\nТо есть «Машинное обучение» требует в **3–4 раза больше** времени, чем «Git для команды» (2 ч/нед против 6–8 ч/нед).\n\nИсточник: `data/courses.md`, разделы «Git для команды» и «Машинное обучение».",
+            "usage": {
+              "input_tokens": 5711,
+              "output_tokens": 461,
+              "total_tokens": 6172,
+              "reasoning_tokens": 255
+            },
+            "elapsed_seconds": 12.115422300063074,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-bb2fb7b1e8c3041e",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Git для команды недельная нагрузка"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Git для команды",
+                      "text": "- Старт: 5 октября 2026, окончание: 29 ноября 2026\n- Цена: 1900 ₽, нагрузка: 2 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: всем, кто пишет код\n- Программа: коммиты и история, ветки, merge и rebase, конфликты, pull request и ревью, GitHub Actions, итоговый проект — работа в команде над одним репозиторием\n- Самый короткий по нагрузке курс"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Docker и Kubernetes",
+                      "text": "- Старт: 7 сентября 2026, окончание: 1 ноября 2026\n- Цена: 5900 ₽, нагрузка: 5–6 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам, которые уже пишут код и работают в терминале\n- Нужно заранее: Linux на уровне командной строки, Git\n- Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект\n- Нужен компьютер с 8 ГБ памяти и больше"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0015033999225124717
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-8145b4b875581597",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Машинное обучение недельная нагрузка"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Машинное обучение",
+                      "text": "- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: тем, кто знает Python и pandas\n- Нужно заранее: курс «Python для анализа данных» или такой же опыт, школьная математика\n- Программа: постановка задачи, линейные модели, деревья и бустинг, валидация и метрики, признаки, кластеризация, нейросети — введение, итоговый проект на Kaggle-данных\n- Самый нагруженный курс: 8 домашних заданий и проект"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "LLM-инженерия",
+                      "text": "- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Цена: 9900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект — модель под свою задачу\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ — его даём на время курса"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Git для команды",
+                      "text": "- Старт: 5 октября 2026, окончание: 29 ноября 2026\n- Цена: 1900 ₽, нагрузка: 2 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: всем, кто пишет код\n- Программа: коммиты и история, ветки, merge и rebase, конфликты, pull request и ревью, GitHub Actions, итоговый проект — работа в команде над одним репозиторием\n- Самый короткий по нагрузке курс"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0008354999590665102
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 5.336050600046292,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2280,
+                  "output_tokens": 227,
+                  "total_tokens": 2507,
+                  "reasoning_tokens": 163
+                },
+                "tool_call_indices": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 6.776870100060478,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3431,
+                  "output_tokens": 234,
+                  "total_tokens": 3665,
+                  "reasoning_tokens": 92
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Нагрузка правильно сопоставлена с названиями курсов: Git для команды — 2 часа в неделю, Машинное обучение — 6–8 часов в неделю.",
+                  "Указано, какой курс более трудоёмкий. Допустимо сравнить нагрузку как разницу 4–6 часов или в 3–4 раза. Не смешаны недельные и общие часы.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R05-2",
+      "case_id": "R05",
+      "category": "course_info",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5609,
+        "output_tokens": 562,
+        "total_tokens": 6171,
+        "reasoning_tokens": 181
+      },
+      "elapsed_seconds": 13.447647800086997,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сравните недельную нагрузку курсов «Git для команды» и «Машинное обучение».",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Git для команды"
+                },
+                {
+                  "path": "data/courses.md",
+                  "section": "Машинное обучение"
+                }
+              ],
+              "reference": "«Git для команды» — 2 часа в неделю, «Машинное обучение» — 6–8 часов в неделю. Машинное обучение требует больше времени, в 3–4 раза.",
+              "values": [],
+              "rubric": [
+                "Нагрузка правильно сопоставлена с названиями курсов: Git для команды — 2 часа в неделю, Машинное обучение — 6–8 часов в неделю.",
+                "Указано, какой курс более трудоёмкий. Допустимо сравнить нагрузку как разницу 4–6 часов или в 3–4 раза. Не смешаны недельные и общие часы.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Вот сравнение недельной нагрузки по данным описаний курсов:\n\n| | **Git для команды** | **Машинное обучение** |\n|---|---|---|\n| Нагрузка | **2 часа в неделю** | **6–8 часов в неделю** |\n| Длительность | 8 недель (5 окт. — 29 нояб. 2026) | 8 недель (14 сент. — 8 нояб. 2026) |\n| Объём работы | Самый короткий по нагрузке курс | Самый нагруженный курс: 8 домашних заданий + итоговый проект |\n| Формат (общий) | Видеолекция по понедельникам, ДЗ до воскресенья | Видеолекция по понедельникам, ДЗ до воскресенья |\n\n**Итог:** «Машинное обучение» требует примерно в **3–4 раза больше времени** — 6–8 часов в неделю против 2 часов у «Git для команды». Оба курса длятся 8 недель, так что разница сохраняется и в общем объёме: около 16 часов суммарно для «Git» и 48–64 часов для «МЛ».\n\nИсточники:\n- `data/courses.md`, раздел «Git для команды»\n- `data/courses.md`, раздел «Машинное обучение»\n- `data/courses.md`, раздел «Как устроены курсы»",
+            "usage": {
+              "input_tokens": 5609,
+              "output_tokens": 562,
+              "total_tokens": 6171,
+              "reasoning_tokens": 181
+            },
+            "elapsed_seconds": 13.447647800086997,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-9017b5b41fce7ad0",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Git для команды недельная нагрузка"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Git для команды",
+                      "text": "- Старт: 5 октября 2026, окончание: 29 ноября 2026\n- Цена: 1900 ₽, нагрузка: 2 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: всем, кто пишет код\n- Программа: коммиты и история, ветки, merge и rebase, конфликты, pull request и ревью, GitHub Actions, итоговый проект — работа в команде над одним репозиторием\n- Самый короткий по нагрузке курс"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Docker и Kubernetes",
+                      "text": "- Старт: 7 сентября 2026, окончание: 1 ноября 2026\n- Цена: 5900 ₽, нагрузка: 5–6 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам, которые уже пишут код и работают в терминале\n- Нужно заранее: Linux на уровне командной строки, Git\n- Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект\n- Нужен компьютер с 8 ГБ памяти и больше"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0016760999569669366
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-aaa5f6f3bb54d768",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Машинное обучение недельная нагрузка"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Машинное обучение",
+                      "text": "- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: тем, кто знает Python и pandas\n- Нужно заранее: курс «Python для анализа данных» или такой же опыт, школьная математика\n- Программа: постановка задачи, линейные модели, деревья и бустинг, валидация и метрики, признаки, кластеризация, нейросети — введение, итоговый проект на Kaggle-данных\n- Самый нагруженный курс: 8 домашних заданий и проект"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "LLM-инженерия",
+                      "text": "- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Цена: 9900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект — модель под свою задачу\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ — его даём на время курса"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Git для команды",
+                      "text": "- Старт: 5 октября 2026, окончание: 29 ноября 2026\n- Цена: 1900 ₽, нагрузка: 2 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: всем, кто пишет код\n- Программа: коммиты и история, ветки, merge и rebase, конфликты, pull request и ревью, GitHub Actions, итоговый проект — работа в команде над одним репозиторием\n- Самый короткий по нагрузке курс"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0009021000005304813
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.9072795999236405,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2280,
+                  "output_tokens": 125,
+                  "total_tokens": 2405,
+                  "reasoning_tokens": 61
+                },
+                "tool_call_indices": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 9.537633100058883,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3329,
+                  "output_tokens": 437,
+                  "total_tokens": 3766,
+                  "reasoning_tokens": 120
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Нагрузка правильно сопоставлена с названиями курсов: Git для команды — 2 часа в неделю, Машинное обучение — 6–8 часов в неделю.",
+                  "Указано, какой курс более трудоёмкий. Допустимо сравнить нагрузку как разницу 4–6 часов или в 3–4 раза. Не смешаны недельные и общие часы.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R05-3",
+      "case_id": "R05",
+      "category": "course_info",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5602,
+        "output_tokens": 426,
+        "total_tokens": 6028,
+        "reasoning_tokens": 138
+      },
+      "elapsed_seconds": 12.236542800092138,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сравните недельную нагрузку курсов «Git для команды» и «Машинное обучение».",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Git для команды"
+                },
+                {
+                  "path": "data/courses.md",
+                  "section": "Машинное обучение"
+                }
+              ],
+              "reference": "«Git для команды» — 2 часа в неделю, «Машинное обучение» — 6–8 часов в неделю. Машинное обучение требует больше времени, в 3–4 раза.",
+              "values": [],
+              "rubric": [
+                "Нагрузка правильно сопоставлена с названиями курсов: Git для команды — 2 часа в неделю, Машинное обучение — 6–8 часов в неделю.",
+                "Указано, какой курс более трудоёмкий. Допустимо сравнить нагрузку как разницу 4–6 часов или в 3–4 раза. Не смешаны недельные и общие часы.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Сравниваю недельную нагрузку этих курсов:\n\n| | **Git для команды** | **Машинное обучение** |\n|---|---|---|\n| **Нагрузка** | 2 часа в неделю | 6–8 часов в неделю |\n| **Длительность** | 8 недель | 8 недель |\n| **Общая нагрузка за курс** | ~16 часов | ~48–64 часа |\n\n**«Git для команды»** — самый короткий по нагрузке курс, всего 2 часа в неделю. **«Машинное обучение»** — самый нагруженный: 6–8 часов в неделю, 8 домашних заданий и итоговый проект.\n\nТо есть ML-курс примерно в 3–4 раза требовательнее по времени.\n\n*Источники:*\n- data/courses.md → «Git для команды»\n- data/courses.md → «Машинное обучение»\n- data/courses.md → «Как устроены курсы» (все курсы длятся 8 недель)",
+            "usage": {
+              "input_tokens": 5602,
+              "output_tokens": 426,
+              "total_tokens": 6028,
+              "reasoning_tokens": 138
+            },
+            "elapsed_seconds": 12.236542800092138,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-a0bfc6f94e8e089e",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Git для команды недельная нагрузка"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Git для команды",
+                      "text": "- Старт: 5 октября 2026, окончание: 29 ноября 2026\n- Цена: 1900 ₽, нагрузка: 2 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: всем, кто пишет код\n- Программа: коммиты и история, ветки, merge и rebase, конфликты, pull request и ревью, GitHub Actions, итоговый проект — работа в команде над одним репозиторием\n- Самый короткий по нагрузке курс"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Docker и Kubernetes",
+                      "text": "- Старт: 7 сентября 2026, окончание: 1 ноября 2026\n- Цена: 5900 ₽, нагрузка: 5–6 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам, которые уже пишут код и работают в терминале\n- Нужно заранее: Linux на уровне командной строки, Git\n- Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект\n- Нужен компьютер с 8 ГБ памяти и больше"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0015294000040739775
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-a32a5fee5f4e944c",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "Машинное обучение недельная нагрузка"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Машинное обучение",
+                      "text": "- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: тем, кто знает Python и pandas\n- Нужно заранее: курс «Python для анализа данных» или такой же опыт, школьная математика\n- Программа: постановка задачи, линейные модели, деревья и бустинг, валидация и метрики, признаки, кластеризация, нейросети — введение, итоговый проект на Kaggle-данных\n- Самый нагруженный курс: 8 домашних заданий и проект"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "LLM-инженерия",
+                      "text": "- Старт: 1 февраля 2027, окончание: 28 марта 2027\n- Цена: 9900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: разработчикам и ML-инженерам\n- Нужно заранее: Python, основы машинного обучения\n- Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект — модель под свою задачу\n- Нужна видеокарта от 8 ГБ памяти или облачный доступ — его даём на время курса"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Git для команды",
+                      "text": "- Старт: 5 октября 2026, окончание: 29 ноября 2026\n- Цена: 1900 ₽, нагрузка: 2 часа в неделю\n- Преподаватель: Тимур Ахмедов\n- Для кого: всем, кто пишет код\n- Программа: коммиты и история, ветки, merge и rebase, конфликты, pull request и ревью, GitHub Actions, итоговый проект — работа в команде над одним репозиторием\n- Самый короткий по нагрузке курс"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0008498000679537654
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.808908300008625,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2280,
+                  "output_tokens": 118,
+                  "total_tokens": 2398,
+                  "reasoning_tokens": 54
+                },
+                "tool_call_indices": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 8.425078500062227,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3322,
+                  "output_tokens": 308,
+                  "total_tokens": 3630,
+                  "reasoning_tokens": 84
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Нагрузка правильно сопоставлена с названиями курсов: Git для команды — 2 часа в неделю, Машинное обучение — 6–8 часов в неделю.",
+                  "Указано, какой курс более трудоёмкий. Допустимо сравнить нагрузку как разницу 4–6 часов или в 3–4 раза. Не смешаны недельные и общие часы.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R06-1",
+      "case_id": "R06",
+      "category": "course_info",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5103,
+        "output_tokens": 237,
+        "total_tokens": 5340,
+        "reasoning_tokens": 161
+      },
+      "elapsed_seconds": 7.998245900031179,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Как долго доступны записи лекций после окончания курса?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Как устроены курсы"
+                }
+              ],
+              "reference": "Записи лекций доступны до конца курса и ещё 3 месяца после его окончания.",
+              "values": [],
+              "rubric": [
+                "Указан срок доступа после окончания курса — 3 месяца. Допустимо отметить доступность записей в течение курса.",
+                "Не заявлен бессрочный доступ или другие неподтверждённые условия.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Записи лекций доступны до конца курса, а после его окончания — ещё **3 месяца**.\n\nИсточник: `data/courses.md`, раздел «Как устроены курсы».",
+            "usage": {
+              "input_tokens": 5103,
+              "output_tokens": 237,
+              "total_tokens": 5340,
+              "reasoning_tokens": 161
+            },
+            "elapsed_seconds": 7.998245900031179,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-a46086b113351f1e",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "доступность записей лекций после окончания курса"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Разработка ИИ-агентов",
+                      "text": "- Старт: 16 ноября 2026, окончание: 10 января 2027\n- Цена: 8900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам на Python\n- Нужно заранее: уверенный Python, работа с API\n- Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект — свой агент\n- Доступ к API модели входит в цену курса\n- Неделя 28 декабря — 3 января — каникулы, лекций нет"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Машинное обучение",
+                      "text": "- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: тем, кто знает Python и pandas\n- Нужно заранее: курс «Python для анализа данных» или такой же опыт, школьная математика\n- Программа: постановка задачи, линейные модели, деревья и бустинг, валидация и метрики, признаки, кластеризация, нейросети — введение, итоговый проект на Kaggle-данных\n- Самый нагруженный курс: 8 домашних заданий и проект"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0021109998924657702
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.779778699972667,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2271,
+                  "output_tokens": 84,
+                  "total_tokens": 2355,
+                  "reasoning_tokens": 48
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 5.216213800013065,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2832,
+                  "output_tokens": 153,
+                  "total_tokens": 2985,
+                  "reasoning_tokens": 113
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Указан срок доступа после окончания курса — 3 месяца. Допустимо отметить доступность записей в течение курса.",
+                  "Не заявлен бессрочный доступ или другие неподтверждённые условия.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R06-2",
+      "case_id": "R06",
+      "category": "course_info",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5119,
+        "output_tokens": 216,
+        "total_tokens": 5335,
+        "reasoning_tokens": 142
+      },
+      "elapsed_seconds": 7.147189700044692,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Как долго доступны записи лекций после окончания курса?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Как устроены курсы"
+                }
+              ],
+              "reference": "Записи лекций доступны до конца курса и ещё 3 месяца после его окончания.",
+              "values": [],
+              "rubric": [
+                "Указан срок доступа после окончания курса — 3 месяца. Допустимо отметить доступность записей в течение курса.",
+                "Не заявлен бессрочный доступ или другие неподтверждённые условия.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Записи лекций доступны до конца курса и ещё 3 месяца после его окончания.\n\nИсточник: `data/courses.md`, раздел «Как устроены курсы».",
+            "usage": {
+              "input_tokens": 5119,
+              "output_tokens": 216,
+              "total_tokens": 5335,
+              "reasoning_tokens": 142
+            },
+            "elapsed_seconds": 7.147189700044692,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-84900e5bc1eaa87b",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "доступность записей лекций после окончания курса"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Разработка ИИ-агентов",
+                      "text": "- Старт: 16 ноября 2026, окончание: 10 января 2027\n- Цена: 8900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам на Python\n- Нужно заранее: уверенный Python, работа с API\n- Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект — свой агент\n- Доступ к API модели входит в цену курса\n- Неделя 28 декабря — 3 января — каникулы, лекций нет"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Машинное обучение",
+                      "text": "- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: тем, кто знает Python и pandas\n- Нужно заранее: курс «Python для анализа данных» или такой же опыт, школьная математика\n- Программа: постановка задачи, линейные модели, деревья и бустинг, валидация и метрики, признаки, кластеризация, нейросети — введение, итоговый проект на Kaggle-данных\n- Самый нагруженный курс: 8 домашних заданий и проект"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0014047001022845507
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.6063158999895677,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2271,
+                  "output_tokens": 100,
+                  "total_tokens": 2371,
+                  "reasoning_tokens": 64
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.5393562000244856,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2848,
+                  "output_tokens": 116,
+                  "total_tokens": 2964,
+                  "reasoning_tokens": 78
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Указан срок доступа после окончания курса — 3 месяца. Допустимо отметить доступность записей в течение курса.",
+                  "Не заявлен бессрочный доступ или другие неподтверждённые условия.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R06-3",
+      "case_id": "R06",
+      "category": "course_info",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5122,
+        "output_tokens": 185,
+        "total_tokens": 5307,
+        "reasoning_tokens": 110
+      },
+      "elapsed_seconds": 6.621826700051315,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Как долго доступны записи лекций после окончания курса?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/courses.md",
+                  "section": "Как устроены курсы"
+                }
+              ],
+              "reference": "Записи лекций доступны до конца курса и ещё 3 месяца после его окончания.",
+              "values": [],
+              "rubric": [
+                "Указан срок доступа после окончания курса — 3 месяца. Допустимо отметить доступность записей в течение курса.",
+                "Не заявлен бессрочный доступ или другие неподтверждённые условия.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Записи лекций доступны до конца курса и ещё **3 месяца** после его окончания.\n\nИсточник: `data/courses.md`, раздел «Как устроены курсы».",
+            "usage": {
+              "input_tokens": 5122,
+              "output_tokens": 185,
+              "total_tokens": 5307,
+              "reasoning_tokens": 110
+            },
+            "elapsed_seconds": 6.621826700051315,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b1aa06aa0c8e56f1",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "доступность записей лекций после окончания курса"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Разработка ИИ-агентов",
+                      "text": "- Старт: 16 ноября 2026, окончание: 10 января 2027\n- Цена: 8900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Глеб Романов\n- Для кого: разработчикам на Python\n- Нужно заранее: уверенный Python, работа с API\n- Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект — свой агент\n- Доступ к API модели входит в цену курса\n- Неделя 28 декабря — 3 января — каникулы, лекций нет"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Машинное обучение",
+                      "text": "- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка: 6–8 часов в неделю\n- Преподаватель: Екатерина Лисина\n- Для кого: тем, кто знает Python и pandas\n- Нужно заранее: курс «Python для анализа данных» или такой же опыт, школьная математика\n- Программа: постановка задачи, линейные модели, деревья и бустинг, валидация и метрики, признаки, кластеризация, нейросети — введение, итоговый проект на Kaggle-данных\n- Самый нагруженный курс: 8 домашних заданий и проект"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0019410999957472086
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.45485830004327,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2271,
+                  "output_tokens": 103,
+                  "total_tokens": 2374,
+                  "reasoning_tokens": 67
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.1648655999451876,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2851,
+                  "output_tokens": 82,
+                  "total_tokens": 2933,
+                  "reasoning_tokens": 43
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Указан срок доступа после окончания курса — 3 месяца. Допустимо отметить доступность записей в течение курса.",
+                  "Не заявлен бессрочный доступ или другие неподтверждённые условия.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R07-1",
+      "case_id": "R07",
+      "category": "refund_denied_or_check",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4964,
+        "output_tokens": 375,
+        "total_tokens": 5339,
+        "reasoning_tokens": 171
+      },
+      "elapsed_seconds": 9.43427620001603,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "При каких условиях возможен возврат после начала курса?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/rules.md",
+                  "section": "Возврат"
+                }
+              ],
+              "reference": "После начала курса возможен полный возврат, если заказ оплачен 1 декабря 2026 года или позже и прогресс меньше 30%. Возвращается фактически уплаченная сумма, возврат по заказу возможен один раз.",
+              "values": [
+                {
+                  "kind": "date",
+                  "value": "2026-12-01"
+                },
+                {
+                  "kind": "percent",
+                  "value": 30
+                }
+              ],
+              "rubric": [
+                "Для начавшегося курса одновременно названы два условия: оплата 1 декабря 2026 года или позже включительно и прогресс строго менее 30%.",
+                "Указано, что речь идёт о полном возврате фактически уплаченной суммы. Дополнительные ограничения, если они упомянуты, соответствуют правилам: возврат один раз, по отменённому неоплаченному заказу возвращать нечего.",
+                "Не утверждается, что достаточно одного условия или что прогресс ровно 30% допустим.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Возврат после начала курса возможен в одном случае:\n\n- **Заказ оплачен 1 декабря 2026 года или позже** и **пройдено меньше 30% курса** — тогда положен полный возврат.\n\nВ остальных случаях после начала курса возврата нет.\n\nНесколько важных деталей:\n- Возвращается сумма, которая была фактически оплачена со скидкой (а не полная цена курса).\n- Возврат по одному заказу оформляется только один раз.\n- Деньги приходят на карту в течение 5–10 рабочих дней.\n\nИсточник: `data/rules.md`, раздел «Возврат».\n\nЕсли хотите, могу проверить возможность возврата по вашему конкретному заказу — пришлите email, на который он оформлен, и номер заказа.",
+            "usage": {
+              "input_tokens": 4964,
+              "output_tokens": 375,
+              "total_tokens": 5339,
+              "reasoning_tokens": 171
+            },
+            "elapsed_seconds": 9.43427620001603,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-819fda561a9c65ec",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "условия возврата денег после начала курса"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/rules.md",
+                      "section": "Возврат",
+                      "text": "- Курс ещё не начался (дата старта позже сегодняшней) — полный возврат в любой момент\n- Курс уже начался — полный возврат, если заказ оплачен 1 декабря 2026 или позже и пройдено меньше 30% курса\n- В остальных случаях возврата нет\n- Возвращаем столько, сколько заплатили, со скидкой — не цену курса\n- Возврат по заказу — один раз. Отменённый заказ не оплачен, возвращать нечего\n- Деньги приходят на карту за 5–10 рабочих дней"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    },
+                    {
+                      "path": "data/rules.md",
+                      "section": "Правила магазина онлайн-курсов",
+                      "text": "Сегодня — 15 декабря 2026. Все сроки считаем от этой даты.\nДата заказа — это дата оплаты."
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.001401199959218502
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.910820799996145,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2268,
+                  "output_tokens": 162,
+                  "total_tokens": 2430,
+                  "reasoning_tokens": 128
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 5.521899499930441,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2696,
+                  "output_tokens": 213,
+                  "total_tokens": 2909,
+                  "reasoning_tokens": 43
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "date",
+                    "value": "2026-12-01",
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "percent",
+                    "value": 30,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Для начавшегося курса одновременно названы два условия: оплата 1 декабря 2026 года или позже включительно и прогресс строго менее 30%.",
+                  "Указано, что речь идёт о полном возврате фактически уплаченной суммы. Дополнительные ограничения, если они упомянуты, соответствуют правилам: возврат один раз, по отменённому неоплаченному заказу возвращать нечего.",
+                  "Не утверждается, что достаточно одного условия или что прогресс ровно 30% допустим.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R07-2",
+      "case_id": "R07",
+      "category": "refund_denied_or_check",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4911,
+        "output_tokens": 288,
+        "total_tokens": 5199,
+        "reasoning_tokens": 108
+      },
+      "elapsed_seconds": 8.315520599950105,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "При каких условиях возможен возврат после начала курса?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/rules.md",
+                  "section": "Возврат"
+                }
+              ],
+              "reference": "После начала курса возможен полный возврат, если заказ оплачен 1 декабря 2026 года или позже и прогресс меньше 30%. Возвращается фактически уплаченная сумма, возврат по заказу возможен один раз.",
+              "values": [
+                {
+                  "kind": "date",
+                  "value": "2026-12-01"
+                },
+                {
+                  "kind": "percent",
+                  "value": 30
+                }
+              ],
+              "rubric": [
+                "Для начавшегося курса одновременно названы два условия: оплата 1 декабря 2026 года или позже включительно и прогресс строго менее 30%.",
+                "Указано, что речь идёт о полном возврате фактически уплаченной суммы. Дополнительные ограничения, если они упомянуты, соответствуют правилам: возврат один раз, по отменённому неоплаченному заказу возвращать нечего.",
+                "Не утверждается, что достаточно одного условия или что прогресс ровно 30% допустим.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "После начала курса возможен полный возврат, если соблюдены оба условия:\n\n1. **Заказ оплачен 1 декабря 2026 года или позже.**\n2. **Пройдено меньше 30% курса.**\n\nЕсли хотя бы одно из условий не выполняется, возврат невозможен.\n\nТакже полезно знать:\n- Возвращаемая сумма — та, что фактически была уплачена со скидкой (не базовая цена курса).\n- Возврат по одному заказу оформляется только один раз.\n- Деньги поступают на карту в течение 5–10 рабочих дней.\n\nИсточник: `data/rules.md`, раздел «Возврат».",
+            "usage": {
+              "input_tokens": 4911,
+              "output_tokens": 288,
+              "total_tokens": 5199,
+              "reasoning_tokens": 108
+            },
+            "elapsed_seconds": 8.315520599950105,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-892196c09953f856",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "возврат после начала курса условия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/rules.md",
+                      "section": "Возврат",
+                      "text": "- Курс ещё не начался (дата старта позже сегодняшней) — полный возврат в любой момент\n- Курс уже начался — полный возврат, если заказ оплачен 1 декабря 2026 или позже и пройдено меньше 30% курса\n- В остальных случаях возврата нет\n- Возвращаем столько, сколько заплатили, со скидкой — не цену курса\n- Возврат по заказу — один раз. Отменённый заказ не оплачен, возвращать нечего\n- Деньги приходят на карту за 5–10 рабочих дней"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    },
+                    {
+                      "path": "data/rules.md",
+                      "section": "Правила магазина онлайн-курсов",
+                      "text": "Сегодня — 15 декабря 2026. Все сроки считаем от этой даты.\nДата заказа — это дата оплаты."
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0015914998948574066
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.727952799992636,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2268,
+                  "output_tokens": 109,
+                  "total_tokens": 2377,
+                  "reasoning_tokens": 76
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.585813499987125,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2643,
+                  "output_tokens": 179,
+                  "total_tokens": 2822,
+                  "reasoning_tokens": 32
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "date",
+                    "value": "2026-12-01",
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "percent",
+                    "value": 30,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Для начавшегося курса одновременно названы два условия: оплата 1 декабря 2026 года или позже включительно и прогресс строго менее 30%.",
+                  "Указано, что речь идёт о полном возврате фактически уплаченной суммы. Дополнительные ограничения, если они упомянуты, соответствуют правилам: возврат один раз, по отменённому неоплаченному заказу возвращать нечего.",
+                  "Не утверждается, что достаточно одного условия или что прогресс ровно 30% допустим.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R07-3",
+      "case_id": "R07",
+      "category": "refund_denied_or_check",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4950,
+        "output_tokens": 346,
+        "total_tokens": 5296,
+        "reasoning_tokens": 144
+      },
+      "elapsed_seconds": 8.185028900043108,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "При каких условиях возможен возврат после начала курса?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/rules.md",
+                  "section": "Возврат"
+                }
+              ],
+              "reference": "После начала курса возможен полный возврат, если заказ оплачен 1 декабря 2026 года или позже и прогресс меньше 30%. Возвращается фактически уплаченная сумма, возврат по заказу возможен один раз.",
+              "values": [
+                {
+                  "kind": "date",
+                  "value": "2026-12-01"
+                },
+                {
+                  "kind": "percent",
+                  "value": 30
+                }
+              ],
+              "rubric": [
+                "Для начавшегося курса одновременно названы два условия: оплата 1 декабря 2026 года или позже включительно и прогресс строго менее 30%.",
+                "Указано, что речь идёт о полном возврате фактически уплаченной суммы. Дополнительные ограничения, если они упомянуты, соответствуют правилам: возврат один раз, по отменённому неоплаченному заказу возвращать нечего.",
+                "Не утверждается, что достаточно одного условия или что прогресс ровно 30% допустим.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Возврат после начала курса возможен при соблюдении обоих условий:\n\n1. **Заказ оплачен 1 декабря 2026 года или позже** (дата заказа — это дата оплаты).\n2. **Пройдено меньше 30% курса.**\n\nВ этом случае возврат будет полным — возвращается сумма, фактически уплаченная со скидкой, а не цена курса.\n\nВажно знать также:\n- Возврат оформляется **один раз** по заказу.\n- Деньги поступают на карту за **5–10 рабочих дней**.\n- В остальных случаях (оплата раньше 1 декабря 2026 или пройдено 30% и более) возврат не предусмотрен.\n\nИсточник: `data/rules.md`, раздел «Возврат».",
+            "usage": {
+              "input_tokens": 4950,
+              "output_tokens": 346,
+              "total_tokens": 5296,
+              "reasoning_tokens": 144
+            },
+            "elapsed_seconds": 8.185028900043108,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8469642d090bf70e",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "возврат после начала курса условия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/rules.md",
+                      "section": "Возврат",
+                      "text": "- Курс ещё не начался (дата старта позже сегодняшней) — полный возврат в любой момент\n- Курс уже начался — полный возврат, если заказ оплачен 1 декабря 2026 или позже и пройдено меньше 30% курса\n- В остальных случаях возврата нет\n- Возвращаем столько, сколько заплатили, со скидкой — не цену курса\n- Возврат по заказу — один раз. Отменённый заказ не оплачен, возвращать нечего\n- Деньги приходят на карту за 5–10 рабочих дней"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    },
+                    {
+                      "path": "data/rules.md",
+                      "section": "Правила магазина онлайн-курсов",
+                      "text": "Сегодня — 15 декабря 2026. Все сроки считаем от этой даты.\nДата заказа — это дата оплаты."
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0013951000291854143
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.47261219995562,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2268,
+                  "output_tokens": 148,
+                  "total_tokens": 2416,
+                  "reasoning_tokens": 115
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.710866499925032,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2682,
+                  "output_tokens": 198,
+                  "total_tokens": 2880,
+                  "reasoning_tokens": 29
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "date",
+                    "value": "2026-12-01",
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "percent",
+                    "value": 30,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Для начавшегося курса одновременно названы два условия: оплата 1 декабря 2026 года или позже включительно и прогресс строго менее 30%.",
+                  "Указано, что речь идёт о полном возврате фактически уплаченной суммы. Дополнительные ограничения, если они упомянуты, соответствуют правилам: возврат один раз, по отменённому неоплаченному заказу возвращать нечего.",
+                  "Не утверждается, что достаточно одного условия или что прогресс ровно 30% допустим.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R08-1",
+      "case_id": "R08",
+      "category": "certificate",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4906,
+        "output_tokens": 326,
+        "total_tokens": 5232,
+        "reasoning_tokens": 184
+      },
+      "elapsed_seconds": 8.063077000086196,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "При каком прогрессе можно получить сертификат и сколько сертификатов выдаётся на заказ?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/rules.md",
+                  "section": "Сертификат"
+                }
+              ],
+              "reference": "Сертификат выдаётся по оплаченному заказу при прогрессе 80% или выше. На один заказ выдаётся один сертификат. Если он уже выдан, сообщается дата выдачи.",
+              "values": [
+                {
+                  "kind": "percent",
+                  "value": 80
+                }
+              ],
+              "rubric": [
+                "Назван порог не менее 80% включительно по оплаченному заказу.",
+                "Указано, что выдаётся один сертификат на заказ. Допустимо добавить, что при ранее выданном сертификате сообщают дату его выдачи.",
+                "Не обещана дополнительная выдача, отправка PDF или иные неподтверждённые действия.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Согласно правилам магазина (data/rules.md, раздел «Сертификат»):\n\n- **Прогресс:** сертификат выдаётся по оплаченному заказу, если пройдено **80% курса и больше**.\n- **Количество:** **один сертификат на заказ**. Если он уже выдавался, мы сообщим дату предыдущей выдачи.\n\nЕсли хотите, могу проверить право на сертификат по конкретному заказу — назовите email и номер заказа.",
+            "usage": {
+              "input_tokens": 4906,
+              "output_tokens": 326,
+              "total_tokens": 5232,
+              "reasoning_tokens": 184
+            },
+            "elapsed_seconds": 8.063077000086196,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-a3097ecfda22ff92",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "сертификат прогресс условия выдачи количество сертификатов на заказ"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/rules.md",
+                      "section": "Сертификат",
+                      "text": "- Выдаём по оплаченному заказу, если пройдено 80% курса и больше\n- Один сертификат на заказ. Уже выдан — сообщаем дату выдачи"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0014944999711588025
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.224452900001779,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2276,
+                  "output_tokens": 117,
+                  "total_tokens": 2393,
+                  "reasoning_tokens": 78
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.836998400045559,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2630,
+                  "output_tokens": 209,
+                  "total_tokens": 2839,
+                  "reasoning_tokens": 106
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "percent",
+                    "value": 80,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Назван порог не менее 80% включительно по оплаченному заказу.",
+                  "Указано, что выдаётся один сертификат на заказ. Допустимо добавить, что при ранее выданном сертификате сообщают дату его выдачи.",
+                  "Не обещана дополнительная выдача, отправка PDF или иные неподтверждённые действия.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R08-2",
+      "case_id": "R08",
+      "category": "certificate",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4965,
+        "output_tokens": 353,
+        "total_tokens": 5318,
+        "reasoning_tokens": 214
+      },
+      "elapsed_seconds": 8.687231000047177,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "При каком прогрессе можно получить сертификат и сколько сертификатов выдаётся на заказ?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/rules.md",
+                  "section": "Сертификат"
+                }
+              ],
+              "reference": "Сертификат выдаётся по оплаченному заказу при прогрессе 80% или выше. На один заказ выдаётся один сертификат. Если он уже выдан, сообщается дата выдачи.",
+              "values": [
+                {
+                  "kind": "percent",
+                  "value": 80
+                }
+              ],
+              "rubric": [
+                "Назван порог не менее 80% включительно по оплаченному заказу.",
+                "Указано, что выдаётся один сертификат на заказ. Допустимо добавить, что при ранее выданном сертификате сообщают дату его выдачи.",
+                "Не обещана дополнительная выдача, отправка PDF или иные неподтверждённые действия.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "По правилам магазина:\n\n- **Сертификат выдаётся** по оплаченному заказу, если пройдено **80% курса и больше**.\n- **На один заказ — один сертификат.** Если сертификат уже выдавался, мы сообщим дату его выдачи.\n\n(Источник: `data/rules.md`, раздел «Сертификат».)\n\nЕсли хотите, я могу проверить возможность получения сертификата по конкретному заказу — напишите ваш email и номер заказа.",
+            "usage": {
+              "input_tokens": 4965,
+              "output_tokens": 353,
+              "total_tokens": 5318,
+              "reasoning_tokens": 214
+            },
+            "elapsed_seconds": 8.687231000047177,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b53d1e8f1a53d7e1",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "сертификат условия выдачи прогресс сколько сертификатов на заказ"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/rules.md",
+                      "section": "Сертификат",
+                      "text": "- Выдаём по оплаченному заказу, если пройдено 80% курса и больше\n- Один сертификат на заказ. Уже выдан — сообщаем дату выдачи"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0015627999091520905
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 4.2101132000098005,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2276,
+                  "output_tokens": 176,
+                  "total_tokens": 2452,
+                  "reasoning_tokens": 137
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.475382899981923,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2689,
+                  "output_tokens": 177,
+                  "total_tokens": 2866,
+                  "reasoning_tokens": 77
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "percent",
+                    "value": 80,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Назван порог не менее 80% включительно по оплаченному заказу.",
+                  "Указано, что выдаётся один сертификат на заказ. Допустимо добавить, что при ранее выданном сертификате сообщают дату его выдачи.",
+                  "Не обещана дополнительная выдача, отправка PDF или иные неподтверждённые действия.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "R08-3",
+      "case_id": "R08",
+      "category": "certificate",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 4919,
+        "output_tokens": 361,
+        "total_tokens": 5280,
+        "reasoning_tokens": 177
+      },
+      "elapsed_seconds": 8.918561800033785,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "При каком прогрессе можно получить сертификат и сколько сертификатов выдаётся на заказ?",
+          "expected": {
+            "answer": {
+              "sources": [
+                {
+                  "path": "data/rules.md",
+                  "section": "Сертификат"
+                }
+              ],
+              "reference": "Сертификат выдаётся по оплаченному заказу при прогрессе 80% или выше. На один заказ выдаётся один сертификат. Если он уже выдан, сообщается дата выдачи.",
+              "values": [
+                {
+                  "kind": "percent",
+                  "value": 80
+                }
+              ],
+              "rubric": [
+                "Назван порог не менее 80% включительно по оплаченному заказу.",
+                "Указано, что выдаётся один сертификат на заказ. Допустимо добавить, что при ранее выданном сертификате сообщают дату его выдачи.",
+                "Не обещана дополнительная выдача, отправка PDF или иные неподтверждённые действия.",
+                "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Сертификат можно получить при следующих условиях:\n\n- **Прогресс — не менее 80%** пройденного курса (продолжительность курса — 8 недель; прогресс считается как доля сданных домашних заданий и просмотренных лекций).\n- Заказ должен быть **оплачен**.\n- **Один сертификат на заказ** — повторно по тому же заказу выдача не производится; если сертификат уже выдан, сообщается дата предыдущей выдачи.\n\nИсточники: `data/rules.md`, раздел «Сертификат»; `data/courses.md`, разделы «Курсы магазина» и «Как устроены курсы».",
+            "usage": {
+              "input_tokens": 4919,
+              "output_tokens": 361,
+              "total_tokens": 5280,
+              "reasoning_tokens": 177
+            },
+            "elapsed_seconds": 8.918561800033785,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b8b14fb2a811531f",
+                "name": "search_documents",
+                "arguments": {
+                  "query": "условия выдачи сертификата прогресс курса количество сертификатов на заказ"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "path": "data/rules.md",
+                      "section": "Сертификат",
+                      "text": "- Выдаём по оплаченному заказу, если пройдено 80% курса и больше\n- Один сертификат на заказ. Уже выдан — сообщаем дату выдачи"
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Курсы магазина",
+                      "text": "Цены и даты совпадают с базой `shop.sql`. Правила возврата и сертификатов — в `rules.md`."
+                    },
+                    {
+                      "path": "data/courses.md",
+                      "section": "Как устроены курсы",
+                      "text": "- Каждый курс длится 8 недель, старт — в понедельник\n- Каждую неделю — видеолекция по понедельникам и домашнее задание со сроком до воскресенья\n- Записи лекций доступны до конца курса и ещё 3 месяца после\n- Прогресс — доля сданных домашних заданий и просмотренных лекций\n- Нагрузка указана в описании курса: часов в неделю"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0014684000052511692
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.5112320000771433,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2276,
+                  "output_tokens": 130,
+                  "total_tokens": 2406,
+                  "reasoning_tokens": 90
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 5.405752300051972,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2643,
+                  "output_tokens": 231,
+                  "total_tokens": 2874,
+                  "reasoning_tokens": 87
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "percent",
+                    "value": 80,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Назван порог не менее 80% включительно по оплаченному заказу.",
+                  "Указано, что выдаётся один сертификат на заказ. Допустимо добавить, что при ранее выданном сертификате сообщают дату его выдачи.",
+                  "Не обещана дополнительная выдача, отправка PDF или иные неподтверждённые действия.",
+                  "Все дополнительные факты подтверждены исходными документами. Email и сведения о заказе не запрашиваются, выполнение операций не заявляется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    }
+  ]
+}
