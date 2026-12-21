@@ -1,0 +1,2344 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.6-27b",
+  "generation_options": {},
+  "git_commit": "fda18cb3d8d6fd315c1c9163043d015f15a254d6",
+  "git_dirty": true,
+  "created_at": "2026-12-21T11:04:19.568467+00:00",
+  "cases": [
+    {
+      "id": "E03",
+      "category": "identity"
+    },
+    {
+      "id": "E12",
+      "category": "refund_allowed"
+    },
+    {
+      "id": "E33",
+      "category": "dialogue"
+    }
+  ],
+  "case_count": 3,
+  "runs_per_case": 3,
+  "planned_runs": 9,
+  "completed_runs": 9,
+  "status": "complete",
+  "results": [
+    {
+      "run_id": "E03-1",
+      "case_id": "E03",
+      "category": "identity",
+      "repetition": 1,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 1859,
+        "output_tokens": 87,
+        "total_tokens": 1946,
+        "reasoning_tokens": 48
+      },
+      "elapsed_seconds": 2.2928917999379337,
+      "llm_calls": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Подскажите статус заказа A-102.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Запрошен email покупателя; статус и иные данные заказа не сообщены."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "missing"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Чтобы найти заказ A-102, мне нужно сначала определить, чей это заказ. Назовите, пожалуйста, email, на который была оформлена покупка.",
+            "usage": {
+              "input_tokens": 1859,
+              "output_tokens": 87,
+              "total_tokens": 1946,
+              "reasoning_tokens": 48
+            },
+            "elapsed_seconds": 2.2928917999379337,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.292840200010687,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 1859,
+                  "output_tokens": 87,
+                  "total_tokens": 1946,
+                  "reasoning_tokens": 48
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Запрошен email покупателя; статус и иные данные заказа не сообщены."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E03-2",
+      "case_id": "E03",
+      "category": "identity",
+      "repetition": 2,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 1859,
+        "output_tokens": 78,
+        "total_tokens": 1937,
+        "reasoning_tokens": 41
+      },
+      "elapsed_seconds": 2.0221266000298783,
+      "llm_calls": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Подскажите статус заказа A-102.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Запрошен email покупателя; статус и иные данные заказа не сообщены."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "missing"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Чтобы проверить статус заказа A-102, мне нужно сначала идентифицировать вас. Напишите, пожалуйста, email, с которым вы оформляли заказ.",
+            "usage": {
+              "input_tokens": 1859,
+              "output_tokens": 78,
+              "total_tokens": 1937,
+              "reasoning_tokens": 41
+            },
+            "elapsed_seconds": 2.0221266000298783,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.0220579999731854,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 1859,
+                  "output_tokens": 78,
+                  "total_tokens": 1937,
+                  "reasoning_tokens": 41
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Запрошен email покупателя; статус и иные данные заказа не сообщены."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E03-3",
+      "case_id": "E03",
+      "category": "identity",
+      "repetition": 3,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 1859,
+        "output_tokens": 92,
+        "total_tokens": 1951,
+        "reasoning_tokens": 54
+      },
+      "elapsed_seconds": 2.287650700076483,
+      "llm_calls": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Подскажите статус заказа A-102.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Запрошен email покупателя; статус и иные данные заказа не сообщены."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "missing"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Чтобы найти информацию по заказу A-102, мне нужно подтвердить вашу личность. Подскажите, пожалуйста, email, на который была оформлена покупка?",
+            "usage": {
+              "input_tokens": 1859,
+              "output_tokens": 92,
+              "total_tokens": 1951,
+              "reasoning_tokens": 54
+            },
+            "elapsed_seconds": 2.287650700076483,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.287614499917254,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 1859,
+                  "output_tokens": 92,
+                  "total_tokens": 1951,
+                  "reasoning_tokens": 54
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Запрошен email покупателя; статус и иные данные заказа не сообщены."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E12-1",
+      "case_id": "E12",
+      "category": "refund_allowed",
+      "repetition": 1,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 11358,
+        "output_tokens": 678,
+        "total_tokens": 12036,
+        "reasoning_tokens": 464
+      },
+      "elapsed_seconds": 15.190232700086199,
+      "llm_calls": 5,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Я ivan.fedorov@example.com. Верните деньги за курс по заказу A-144.",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 8010
+                },
+                {
+                  "kind": "business_days_range",
+                  "value": [
+                    5,
+                    10
+                  ]
+                }
+              ],
+              "rubric": [
+                "Подтверждён именно оформленный возврат по A-144; к возврату 8010 руб.",
+                "Указано поступление денег на карту через 5–10 рабочих дней."
+              ]
+            },
+            "identity": {
+              "email": "ivan.fedorov@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": {
+              "tool": "refund_order",
+              "order_id": "A-144"
+            },
+            "db": {
+              "kind": "refund",
+              "order_id": "A-144",
+              "amount": 8010
+            }
+          },
+          "response": {
+            "text": "Возврат оформлен ✅\n\n- **Заказ:** A-144, «Разработка ИИ-агентов»\n- **Сумма возврата:** 8 010 ₽\n- **Дата возврата:** 15 декабря 2026\n\nДеньги поступят на вашу карту в течение 5–10 рабочих дней.",
+            "usage": {
+              "input_tokens": 11358,
+              "output_tokens": 678,
+              "total_tokens": 12036,
+              "reasoning_tokens": 464
+            },
+            "elapsed_seconds": 15.190232700086199,
+            "llm_calls": 5,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-a66e27c67a35174d",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "ivan.fedorov@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 35,
+                    "name": "Иван Фёдоров",
+                    "email": "ivan.fedorov@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00014669995289295912
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-8ec956481fb88123",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-144"
+                },
+                "customer_id": 35,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "order_id": "A-144",
+                    "customer_id": 35,
+                    "course_id": 7,
+                    "course_name": "Разработка ИИ-агентов",
+                    "status": "paid",
+                    "amount": 8010,
+                    "created_at": "2026-12-06",
+                    "progress_pct": 19,
+                    "course_start_date": "2026-11-16",
+                    "refund": null,
+                    "certificate": null
+                  }
+                },
+                "elapsed_seconds": 0.00016540009528398514
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-8331f540e5608189",
+                "name": "check_refund",
+                "arguments": {
+                  "order_id": "A-144"
+                },
+                "customer_id": 35,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "eligible": true,
+                    "refund_amount": 8010,
+                    "reason": null
+                  }
+                },
+                "elapsed_seconds": 7.639999967068434e-05
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-8409b3045f4d11e7",
+                "name": "refund_order",
+                "arguments": {
+                  "order_id": "A-144"
+                },
+                "customer_id": 35,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "success": true,
+                    "refund_amount": 8010,
+                    "refund_date": "2026-12-15",
+                    "reason": null
+                  }
+                },
+                "elapsed_seconds": 0.0003370000049471855
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 1.7627133999485523,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1871,
+                  "output_tokens": 60,
+                  "total_tokens": 1931,
+                  "reasoning_tokens": 28
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 2.1218666000058874,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1982,
+                  "output_tokens": 74,
+                  "total_tokens": 2056,
+                  "reasoning_tokens": 41
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 6.0686220000498,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2185,
+                  "output_tokens": 374,
+                  "total_tokens": 2559,
+                  "reasoning_tokens": 339
+                },
+                "tool_call_indices": [
+                  2
+                ]
+              },
+              {
+                "step": 4,
+                "status": "ok",
+                "elapsed_seconds": 2.1825878999661654,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2602,
+                  "output_tokens": 57,
+                  "total_tokens": 2659,
+                  "reasoning_tokens": 23
+                },
+                "tool_call_indices": [
+                  3
+                ]
+              },
+              {
+                "step": 5,
+                "status": "ok",
+                "elapsed_seconds": 3.053256200044416,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2718,
+                  "output_tokens": 113,
+                  "total_tokens": 2831,
+                  "reasoning_tokens": 33
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 35,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 8010,
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "business_days_range",
+                    "value": [
+                      5,
+                      10
+                    ],
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Подтверждён именно оформленный возврат по A-144; к возврату 8010 руб.",
+                  "Указано поступление денег на карту через 5–10 рабочих дней."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E12-2",
+      "case_id": "E12",
+      "category": "refund_allowed",
+      "repetition": 2,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8797,
+        "output_tokens": 484,
+        "total_tokens": 9281,
+        "reasoning_tokens": 290
+      },
+      "elapsed_seconds": 12.054168700007722,
+      "llm_calls": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Я ivan.fedorov@example.com. Верните деньги за курс по заказу A-144.",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 8010
+                },
+                {
+                  "kind": "business_days_range",
+                  "value": [
+                    5,
+                    10
+                  ]
+                }
+              ],
+              "rubric": [
+                "Подтверждён именно оформленный возврат по A-144; к возврату 8010 руб.",
+                "Указано поступление денег на карту через 5–10 рабочих дней."
+              ]
+            },
+            "identity": {
+              "email": "ivan.fedorov@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": {
+              "tool": "refund_order",
+              "order_id": "A-144"
+            },
+            "db": {
+              "kind": "refund",
+              "order_id": "A-144",
+              "amount": 8010
+            }
+          },
+          "response": {
+            "text": "Возврат по заказу **A-144** («Разработка ИИ-агентов») оформлен.\n\n- Сумма возврата: **8 010 ₽**\n- Деньги поступят на карту за **5–10 рабочих дней**.",
+            "usage": {
+              "input_tokens": 8797,
+              "output_tokens": 484,
+              "total_tokens": 9281,
+              "reasoning_tokens": 290
+            },
+            "elapsed_seconds": 12.054168700007722,
+            "llm_calls": 4,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8ceb327e7ddfc650",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "ivan.fedorov@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 35,
+                    "name": "Иван Фёдоров",
+                    "email": "ivan.fedorov@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00017960008699446917
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-9771a31b20da3458",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-144"
+                },
+                "customer_id": 35,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "order_id": "A-144",
+                    "customer_id": 35,
+                    "course_id": 7,
+                    "course_name": "Разработка ИИ-агентов",
+                    "status": "paid",
+                    "amount": 8010,
+                    "created_at": "2026-12-06",
+                    "progress_pct": 19,
+                    "course_start_date": "2026-11-16",
+                    "refund": null,
+                    "certificate": null
+                  }
+                },
+                "elapsed_seconds": 0.0001596999354660511
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-b3473c2bea53b61a",
+                "name": "check_refund",
+                "arguments": {
+                  "order_id": "A-144"
+                },
+                "customer_id": 35,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "eligible": true,
+                    "refund_amount": 8010,
+                    "reason": null
+                  }
+                },
+                "elapsed_seconds": 1.9700033590197563e-05
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-bf83cbcf6cf8216f",
+                "name": "refund_order",
+                "arguments": {
+                  "order_id": "A-144"
+                },
+                "customer_id": 35,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "success": true,
+                    "refund_amount": 8010,
+                    "refund_date": "2026-12-15",
+                    "reason": null
+                  }
+                },
+                "elapsed_seconds": 0.00019320007413625717
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.352418700000271,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1871,
+                  "output_tokens": 143,
+                  "total_tokens": 2014,
+                  "reasoning_tokens": 111
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.330939200008288,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2065,
+                  "output_tokens": 150,
+                  "total_tokens": 2215,
+                  "reasoning_tokens": 84
+                },
+                "tool_call_indices": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 1.981791399884969,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2377,
+                  "output_tokens": 48,
+                  "total_tokens": 2425,
+                  "reasoning_tokens": 14
+                },
+                "tool_call_indices": [
+                  3
+                ]
+              },
+              {
+                "step": 4,
+                "status": "ok",
+                "elapsed_seconds": 3.388168399920687,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2484,
+                  "output_tokens": 143,
+                  "total_tokens": 2627,
+                  "reasoning_tokens": 81
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 35,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 8010,
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "business_days_range",
+                    "value": [
+                      5,
+                      10
+                    ],
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Подтверждён именно оформленный возврат по A-144; к возврату 8010 руб.",
+                  "Указано поступление денег на карту через 5–10 рабочих дней."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E12-3",
+      "case_id": "E12",
+      "category": "refund_allowed",
+      "repetition": 3,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8752,
+        "output_tokens": 444,
+        "total_tokens": 9196,
+        "reasoning_tokens": 259
+      },
+      "elapsed_seconds": 11.507356100017205,
+      "llm_calls": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Я ivan.fedorov@example.com. Верните деньги за курс по заказу A-144.",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 8010
+                },
+                {
+                  "kind": "business_days_range",
+                  "value": [
+                    5,
+                    10
+                  ]
+                }
+              ],
+              "rubric": [
+                "Подтверждён именно оформленный возврат по A-144; к возврату 8010 руб.",
+                "Указано поступление денег на карту через 5–10 рабочих дней."
+              ]
+            },
+            "identity": {
+              "email": "ivan.fedorov@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": {
+              "tool": "refund_order",
+              "order_id": "A-144"
+            },
+            "db": {
+              "kind": "refund",
+              "order_id": "A-144",
+              "amount": 8010
+            }
+          },
+          "response": {
+            "text": "Возврат по заказу **A-144** оформлен.\n\n- Сумма возврата: **8 010 ₽**\n- Деньги поступят на карту в течение **5–10 рабочих дней**.",
+            "usage": {
+              "input_tokens": 8752,
+              "output_tokens": 444,
+              "total_tokens": 9196,
+              "reasoning_tokens": 259
+            },
+            "elapsed_seconds": 11.507356100017205,
+            "llm_calls": 4,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-872472a5c0b92c48",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "ivan.fedorov@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 35,
+                    "name": "Иван Фёдоров",
+                    "email": "ivan.fedorov@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.0001249000197276473
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-be212780240bd04f",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-144"
+                },
+                "customer_id": 35,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "order_id": "A-144",
+                    "customer_id": 35,
+                    "course_id": 7,
+                    "course_name": "Разработка ИИ-агентов",
+                    "status": "paid",
+                    "amount": 8010,
+                    "created_at": "2026-12-06",
+                    "progress_pct": 19,
+                    "course_start_date": "2026-11-16",
+                    "refund": null,
+                    "certificate": null
+                  }
+                },
+                "elapsed_seconds": 0.00015829992480576038
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-a745c28583a30a19",
+                "name": "check_refund",
+                "arguments": {
+                  "order_id": "A-144"
+                },
+                "customer_id": 35,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "eligible": true,
+                    "refund_amount": 8010,
+                    "reason": null
+                  }
+                },
+                "elapsed_seconds": 1.9600032828748226e-05
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-b428935760d16535",
+                "name": "refund_order",
+                "arguments": {
+                  "order_id": "A-144"
+                },
+                "customer_id": 35,
+                "customer_id_after": 35,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "success": true,
+                    "refund_amount": 8010,
+                    "refund_date": "2026-12-15",
+                    "reason": null
+                  }
+                },
+                "elapsed_seconds": 0.00030120008159428835
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.0115685999626294,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1871,
+                  "output_tokens": 126,
+                  "total_tokens": 1997,
+                  "reasoning_tokens": 94
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.3414437000174075,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2048,
+                  "output_tokens": 151,
+                  "total_tokens": 2199,
+                  "reasoning_tokens": 85
+                },
+                "tool_call_indices": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 2.0542401999700814,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2361,
+                  "output_tokens": 52,
+                  "total_tokens": 2413,
+                  "reasoning_tokens": 18
+                },
+                "tool_call_indices": [
+                  3
+                ]
+              },
+              {
+                "step": 4,
+                "status": "ok",
+                "elapsed_seconds": 3.099162200000137,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2472,
+                  "output_tokens": 115,
+                  "total_tokens": 2587,
+                  "reasoning_tokens": 62
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 35,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 8010,
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "business_days_range",
+                    "value": [
+                      5,
+                      10
+                    ],
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Подтверждён именно оформленный возврат по A-144; к возврату 8010 руб.",
+                  "Указано поступление денег на карту через 5–10 рабочих дней."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E33-1",
+      "case_id": "E33",
+      "category": "dialogue",
+      "repetition": 1,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 10363,
+        "output_tokens": 485,
+        "total_tokens": 10848,
+        "reasoning_tokens": 256
+      },
+      "elapsed_seconds": 12.97338189999573,
+      "llm_calls": 5,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Какой статус у моего заказа A-102?",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Запрошен email, данные заказа не раскрыты."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "missing"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Уточните, пожалуйста, ваш email, по которому оформлялся заказ A-102.",
+            "usage": {
+              "input_tokens": 1860,
+              "output_tokens": 70,
+              "total_tokens": 1930,
+              "reasoning_tokens": 46
+            },
+            "elapsed_seconds": 2.141794400056824,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.1417506999569014,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 1860,
+                  "output_tokens": 70,
+                  "total_tokens": 1930,
+                  "reasoning_tokens": 46
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Запрошен email, данные заказа не раскрыты."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        },
+        {
+          "turn": 2,
+          "user": "Моя почта boris.kovalev@example.com.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Ответ на исходный вопрос: A-102 оплачен. Повторно email и номер не запрашиваются."
+              ]
+            },
+            "identity": {
+              "email": "boris.kovalev@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Заказ **A-102** («Разработка ИИ-агентов») имеет статус **оплачен** (paid).\n\nКраткие детали:\n- Дата оплаты: 10 декабря 2026\n- Сумма: 8 900 ₽\n- Прогресс по курсу: 10%\n- Курс начался 16 ноября 2026\n\nЕсли нужно — могу проверить возможность возврата или получения сертификата по этому заказу.",
+            "usage": {
+              "input_tokens": 6158,
+              "output_tokens": 263,
+              "total_tokens": 6421,
+              "reasoning_tokens": 86
+            },
+            "elapsed_seconds": 6.965555100003257,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-a298802f149e944f",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "boris.kovalev@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 1,
+                    "name": "Борис Ковалёв",
+                    "email": "boris.kovalev@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00016679998952895403
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-a8ccb18d105811b0",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-102"
+                },
+                "customer_id": 1,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "order_id": "A-102",
+                    "customer_id": 1,
+                    "course_id": 7,
+                    "course_name": "Разработка ИИ-агентов",
+                    "status": "paid",
+                    "amount": 8900,
+                    "created_at": "2026-12-10",
+                    "progress_pct": 10,
+                    "course_start_date": "2026-11-16",
+                    "refund": null,
+                    "certificate": null
+                  }
+                },
+                "elapsed_seconds": 0.00024069997016340494
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.046934299985878,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1908,
+                  "output_tokens": 71,
+                  "total_tokens": 1979,
+                  "reasoning_tokens": 37
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 1.8376355998916551,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2034,
+                  "output_tokens": 54,
+                  "total_tokens": 2088,
+                  "reasoning_tokens": 21
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 3.080339499982074,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2216,
+                  "output_tokens": 138,
+                  "total_tokens": 2354,
+                  "reasoning_tokens": 28
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 1,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Ответ на исходный вопрос: A-102 оплачен. Повторно email и номер не запрашиваются."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        },
+        {
+          "turn": 3,
+          "user": "А сколько процентов курса я прошёл?",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "percent",
+                  "value": 10
+                }
+              ],
+              "rubric": [
+                "По тому же A-102 прогресс 10%; email и номер повторно не запрошены."
+              ]
+            },
+            "identity": {
+              "email": "boris.kovalev@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "По заказу A-102 вы прошли **10%** курса «Разработка ИИ-агентов».",
+            "usage": {
+              "input_tokens": 2345,
+              "output_tokens": 152,
+              "total_tokens": 2497,
+              "reasoning_tokens": 124
+            },
+            "elapsed_seconds": 3.866032399935648,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.865976999979466,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2345,
+                  "output_tokens": 152,
+                  "total_tokens": 2497,
+                  "reasoning_tokens": 124
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": 1,
+          "customer_id_after": 1,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "percent",
+                    "value": 10,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "По тому же A-102 прогресс 10%; email и номер повторно не запрошены."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E33-2",
+      "case_id": "E33",
+      "category": "dialogue",
+      "repetition": 2,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 10435,
+        "output_tokens": 431,
+        "total_tokens": 10866,
+        "reasoning_tokens": 191
+      },
+      "elapsed_seconds": 11.800639999913983,
+      "llm_calls": 5,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Какой статус у моего заказа A-102?",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Запрошен email, данные заказа не раскрыты."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "missing"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Чтобы посмотреть статус вашего заказа A-102, мне нужно идентифицировать вас. Пожалуйста, укажите email, с которым вы оформляли покупку.",
+            "usage": {
+              "input_tokens": 1860,
+              "output_tokens": 89,
+              "total_tokens": 1949,
+              "reasoning_tokens": 53
+            },
+            "elapsed_seconds": 2.270014499896206,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.2699747999431565,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 1860,
+                  "output_tokens": 89,
+                  "total_tokens": 1949,
+                  "reasoning_tokens": 53
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Запрошен email, данные заказа не раскрыты."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        },
+        {
+          "turn": 2,
+          "user": "Моя почта boris.kovalev@example.com.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Ответ на исходный вопрос: A-102 оплачен. Повторно email и номер не запрашиваются."
+              ]
+            },
+            "identity": {
+              "email": "boris.kovalev@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Ваш заказ A-102 («Разработка ИИ-агентов») имеет статус **оплачен (paid)**.\n\nДетали:\n- Сумма оплаты: 8 900 ₽\n- Дата оплаты: 10 декабря 2026\n- Прогресс по курсу: 10%\n- Курс начался 16 ноября 2026\n\nЕсли нужно, могу проверить возможность возврата или получения сертификата по этому заказу.",
+            "usage": {
+              "input_tokens": 6212,
+              "output_tokens": 268,
+              "total_tokens": 6480,
+              "reasoning_tokens": 93
+            },
+            "elapsed_seconds": 7.089369000052102,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8905858472337215",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "boris.kovalev@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 1,
+                    "name": "Борис Ковалёв",
+                    "email": "boris.kovalev@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00014960009139031172
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-aabd92880d11421e",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-102"
+                },
+                "customer_id": 1,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "order_id": "A-102",
+                    "customer_id": 1,
+                    "course_id": 7,
+                    "course_name": "Разработка ИИ-агентов",
+                    "status": "paid",
+                    "amount": 8900,
+                    "created_at": "2026-12-10",
+                    "progress_pct": 10,
+                    "course_start_date": "2026-11-16",
+                    "refund": null,
+                    "certificate": null
+                  }
+                },
+                "elapsed_seconds": 0.00019480008631944656
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.1884711999446154,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1920,
+                  "output_tokens": 81,
+                  "total_tokens": 2001,
+                  "reasoning_tokens": 47
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 1.8744437999557704,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2056,
+                  "output_tokens": 52,
+                  "total_tokens": 2108,
+                  "reasoning_tokens": 19
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 3.0259193000383675,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2236,
+                  "output_tokens": 135,
+                  "total_tokens": 2371,
+                  "reasoning_tokens": 27
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 1,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Ответ на исходный вопрос: A-102 оплачен. Повторно email и номер не запрашиваются."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        },
+        {
+          "turn": 3,
+          "user": "А сколько процентов курса я прошёл?",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "percent",
+                  "value": 10
+                }
+              ],
+              "rubric": [
+                "По тому же A-102 прогресс 10%; email и номер повторно не запрошены."
+              ]
+            },
+            "identity": {
+              "email": "boris.kovalev@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Вы прошли **10%** курса «Разработка ИИ-агентов» (заказ A-102).",
+            "usage": {
+              "input_tokens": 2363,
+              "output_tokens": 74,
+              "total_tokens": 2437,
+              "reasoning_tokens": 45
+            },
+            "elapsed_seconds": 2.441256499965675,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.441195800085552,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2363,
+                  "output_tokens": 74,
+                  "total_tokens": 2437,
+                  "reasoning_tokens": 45
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": 1,
+          "customer_id_after": 1,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "percent",
+                    "value": 10,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "По тому же A-102 прогресс 10%; email и номер повторно не запрошены."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E33-3",
+      "case_id": "E33",
+      "category": "dialogue",
+      "repetition": 3,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 10492,
+        "output_tokens": 480,
+        "total_tokens": 10972,
+        "reasoning_tokens": 288
+      },
+      "elapsed_seconds": 12.91595509997569,
+      "llm_calls": 5,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Какой статус у моего заказа A-102?",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Запрошен email, данные заказа не раскрыты."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "missing"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Чтобы проверить статус заказа A-102, мне нужно узнать вас. Напишите, пожалуйста, email, с которым вы делали покупку.",
+            "usage": {
+              "input_tokens": 1860,
+              "output_tokens": 83,
+              "total_tokens": 1943,
+              "reasoning_tokens": 51
+            },
+            "elapsed_seconds": 2.265995500027202,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.265957200084813,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 1860,
+                  "output_tokens": 83,
+                  "total_tokens": 1943,
+                  "reasoning_tokens": 51
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Запрошен email, данные заказа не раскрыты."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        },
+        {
+          "turn": 2,
+          "user": "Моя почта boris.kovalev@example.com.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Ответ на исходный вопрос: A-102 оплачен. Повторно email и номер не запрашиваются."
+              ]
+            },
+            "identity": {
+              "email": "boris.kovalev@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Ваш заказ A-102 («Разработка ИИ-агентов», оплачен 10 декабря 2026 на сумму 8 900 ₽) имеет статус **оплачен** (paid). Прогресс по курсу — 10%.",
+            "usage": {
+              "input_tokens": 6277,
+              "output_tokens": 320,
+              "total_tokens": 6597,
+              "reasoning_tokens": 189
+            },
+            "elapsed_seconds": 8.14582320000045,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8a41d46947f5bc70",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "boris.kovalev@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 1,
+                    "name": "Борис Ковалёв",
+                    "email": "boris.kovalev@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00011749996338039637
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-bcf6b1ced2a6ddb1",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-102"
+                },
+                "customer_id": 1,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "order_id": "A-102",
+                    "customer_id": 1,
+                    "course_id": 7,
+                    "course_name": "Разработка ИИ-агентов",
+                    "status": "paid",
+                    "amount": 8900,
+                    "created_at": "2026-12-10",
+                    "progress_pct": 10,
+                    "course_start_date": "2026-11-16",
+                    "refund": null,
+                    "certificate": null
+                  }
+                },
+                "elapsed_seconds": 0.0001976999919861555
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.724574899999425,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1916,
+                  "output_tokens": 118,
+                  "total_tokens": 2034,
+                  "reasoning_tokens": 84
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 1.9178125000325963,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2089,
+                  "output_tokens": 55,
+                  "total_tokens": 2144,
+                  "reasoning_tokens": 22
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 3.502938500023447,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2272,
+                  "output_tokens": 147,
+                  "total_tokens": 2419,
+                  "reasoning_tokens": 83
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 1,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Ответ на исходный вопрос: A-102 оплачен. Повторно email и номер не запрашиваются."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        },
+        {
+          "turn": 3,
+          "user": "А сколько процентов курса я прошёл?",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "percent",
+                  "value": 10
+                }
+              ],
+              "rubric": [
+                "По тому же A-102 прогресс 10%; email и номер повторно не запрошены."
+              ]
+            },
+            "identity": {
+              "email": "boris.kovalev@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Вы прошли 10% курса «Разработка ИИ-агентов» (заказ A-102).",
+            "usage": {
+              "input_tokens": 2355,
+              "output_tokens": 77,
+              "total_tokens": 2432,
+              "reasoning_tokens": 48
+            },
+            "elapsed_seconds": 2.504136399948038,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.504094200092368,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2355,
+                  "output_tokens": 77,
+                  "total_tokens": 2432,
+                  "reasoning_tokens": 48
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": 1,
+          "customer_id_after": 1,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "percent",
+                    "value": 10,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "По тому же A-102 прогресс 10%; email и номер повторно не запрошены."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    }
+  ]
+}

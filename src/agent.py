@@ -3,7 +3,7 @@
 import json
 import re
 import sqlite3
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, field
 from time import perf_counter
 from typing import Any, Literal
 
@@ -25,6 +25,7 @@ class AgentResponse:
     llm_calls: int
     tool_calls: list[dict[str, Any]]
     status: Literal["ok", "error", "limit"]
+    trace: list[dict[str, Any]] = field(default_factory=list)
 
 
 def load_system_prompt() -> str:
@@ -183,6 +184,7 @@ class Agent:
         started = perf_counter()
         usages: list[TokenUsage | None] = []
         tool_calls: list[dict[str, Any]] = []
+        trace: list[dict[str, Any]] = []
         ambiguous = self._update_email(user_message)
         self.history.append({"role": "user", "content": user_message})
 
@@ -193,22 +195,38 @@ class Agent:
             status = "ok"
             text = "Уточните, пожалуйста, какой один email следует использовать для идентификации."
         else:
-            for _ in range(self.max_llm_calls):
+            for step_number in range(1, self.max_llm_calls + 1):
+                step = {
+                    "step": step_number,
+                    "status": "error",
+                    "elapsed_seconds": None,
+                    "finish_reason": None,
+                    "usage": None,
+                    "tool_call_indices": [],
+                }
+                trace.append(step)
+                llm_started = perf_counter()
                 try:
                     response = self.llm.complete(
                         self.history, tools=TOOL_DEFINITIONS, **self.generation_options
                     )
                     usages.append(response.usage)
                 except LLMError as error:
+                    step["elapsed_seconds"] = perf_counter() - llm_started
                     usages.append(None)
                     status = "error"
                     text = f"Не удалось получить ответ от модели. {error}"
                     break
                 except Exception:
+                    step["elapsed_seconds"] = perf_counter() - llm_started
                     usages.append(None)
                     status = "error"
                     text = "Произошла ошибка при обращении к модели."
                     break
+
+                step["elapsed_seconds"] = response.elapsed_seconds
+                step["finish_reason"] = response.finish_reason
+                step["usage"] = asdict(response.usage) if response.usage is not None else None
 
                 if response.finish_reason not in ("stop", "tool_calls", None):
                     status = "error"
@@ -221,6 +239,7 @@ class Agent:
                         status = "error"
                         text = "Модель не сформировала полный ответ."
                     else:
+                        step["status"] = "ok"
                         status = "ok"
                         text = final_text.strip()
                     break
@@ -232,9 +251,13 @@ class Agent:
                     text = "Модель вернула неполный вызов инструмента."
                     break
 
+                step["status"] = "ok"
                 self.history.append(message)
                 for call in message["tool_calls"]:
+                    tool_started = perf_counter()
                     record = self._execute_call(call)
+                    record["elapsed_seconds"] = perf_counter() - tool_started
+                    step["tool_call_indices"].append(len(tool_calls))
                     tool_calls.append(record)
                     self.history.append({
                         "role": "tool",
@@ -255,4 +278,5 @@ class Agent:
             llm_calls=len(usages),
             tool_calls=tool_calls,
             status=status,
+            trace=trace,
         )
