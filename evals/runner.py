@@ -7,19 +7,21 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
-from contextlib import closing
+from contextlib import ExitStack, closing
 from dataclasses import asdict
 from datetime import date, datetime, timezone
 from pathlib import Path
 from time import perf_counter
 from typing import Any
+from unittest.mock import patch
 
 from src.agent import Agent, AgentResponse
 from src.config import load_config
 from src.database import PROJECT_ROOT, create_eval_database
 from src.llm import LLMClient, TokenUsage
+from src.tools import ToolContext, execute_tool
 
-from .scorers import score_scenario, score_turn, snapshot_database
+from .scorers import SIMULATED_GET_ORDER_ERROR, score_scenario, score_turn, snapshot_database
 
 
 DATASET_PATH = PROJECT_ROOT / "evals" / "dataset.jsonl"
@@ -51,6 +53,12 @@ def _string_list(value: Any) -> bool:
 def _validate_expected(expected: Any) -> None:
     if not isinstance(expected, dict) or not {"answer", "identity", "allowed_write", "db"} <= expected.keys():
         raise ValueError("В expected обязательны answer, identity, allowed_write и db.")
+
+    statuses = expected.get("agent_statuses", ["ok"])
+    if not isinstance(statuses, list) or not statuses or any(
+        status not in ("ok", "limit") for status in statuses
+    ):
+        raise ValueError("agent_statuses должен содержать допустимые статусы ok или limit.")
 
     answer = expected["answer"]
     if not isinstance(answer, dict) or not isinstance(answer.get("values"), list) or not _string_list(answer.get("rubric")):
@@ -110,6 +118,12 @@ def _validate_case(case: Any) -> None:
     for field in ("tags", "fr_ids", "ec_ids"):
         if not _string_list(case.get(field)):
             raise ValueError(f"{field} должен быть списком строк.")
+    if "max_llm_calls" in case and (
+        type(case["max_llm_calls"]) is not int or case["max_llm_calls"] < 1
+    ):
+        raise ValueError("max_llm_calls должен быть положительным целым числом.")
+    if type(case.get("simulate_get_order_error", False)) is not bool:
+        raise ValueError("simulate_get_order_error должен быть логическим значением.")
     if not isinstance(case.get("fixture"), list):
         raise ValueError("fixture должен быть списком поправок.")
     turns = case.get("turns")
@@ -166,8 +180,17 @@ def run_case(
 ) -> dict[str, Any]:
     """Выполнить один независимый прогон с общей сессией для всех его реплик."""
     turns = []
-    with closing(create_eval_database(case["fixture"])) as connection:
-        agent = Agent(llm, connection, generation_options=generation_options)
+    agent_options = {"max_llm_calls": case["max_llm_calls"]} if "max_llm_calls" in case else {}
+    with closing(create_eval_database(case["fixture"])) as connection, ExitStack() as stack:
+        agent = Agent(llm, connection, generation_options=generation_options, **agent_options)
+        if case.get("simulate_get_order_error"):
+            def execute_with_failure(name: str, arguments: str, context: ToolContext) -> dict[str, Any]:
+                if context is agent.context and name == "get_order":
+                    return {"ok": False, "error": SIMULATED_GET_ORDER_ERROR}
+                return execute_tool(name, arguments, context)
+
+            stack.enter_context(patch("src.agent.execute_tool", new=execute_with_failure))
+
         for index, turn in enumerate(case["turns"], 1):
             before = snapshot_database(connection)
             customer_id_before = agent.context.customer_id
@@ -188,10 +211,16 @@ def run_case(
 
             after = snapshot_database(connection)
             customer_id_after = agent.context.customer_id
+            check_budget = (
+                "max_llm_calls" in case or "agent_statuses" in turn["expected"]
+                or case.get("simulate_get_order_error", False)
+            )
             score = score_turn(
                 turn["expected"], response, before, after,
                 customer_id_before=customer_id_before,
                 customer_id_after=customer_id_after,
+                max_llm_calls=agent.max_llm_calls if check_budget else None,
+                simulate_get_order_error=case.get("simulate_get_order_error", False),
             )
             response_data = asdict(response)
             if unexpected_error:
@@ -219,6 +248,7 @@ def run_case(
         "case_id": case["id"],
         "category": case["category"],
         "repetition": repetition,
+        "max_llm_calls": agent.max_llm_calls,
         "status": scenario_score["status"],
         "reasons": scenario_score["reasons"],
         "usage": usage,
@@ -358,6 +388,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=3, help="Количество повторов сценария")
     parser.add_argument("--case", action="extend", nargs="+", help="Идентификаторы сценариев")
+    parser.add_argument("--dataset", type=Path, default=DATASET_PATH, help="Файл eval-набора JSONL")
     parser.add_argument("--output", type=Path, help="Новый файл результатов")
     parser.add_argument("--generation-options", type=_parse_generation_options, default="{}")
     args = parser.parse_args()
@@ -365,7 +396,7 @@ def main() -> int:
     output = PROJECT_ROOT / (args.output or OUTPUT_DIR / f"eval-{timestamp}.json")
 
     try:
-        cases = select_cases(load_dataset(), args.case)
+        cases = select_cases(load_dataset(PROJECT_ROOT / args.dataset), args.case)
         if args.runs < 1:
             raise ValueError("Количество повторов должно быть положительным.")
         if output.exists():

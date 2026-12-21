@@ -26,6 +26,7 @@
 | `prompts/system.md` | Системный промпт |
 | `data/` | Исходные учебные материалы и локальная рабочая БД `shop.db` |
 | `evals/dataset.jsonl` | 35 eval-сценариев |
+| `evals/limits.jsonl` | Четыре сценария проверки лимитов агента |
 | `evals/scorers.py`, `evals/runner.py`, `evals/report.py` | Проверки, запуск экспериментов и расчёт метрик |
 | `tests/` | Автоматические тесты |
 | `artifacts/evals/` | Зафиксированные результаты baseline, эксперимента с трейсами и смысловой оценки |
@@ -101,12 +102,32 @@ uv run --locked python -m evals.runner --runs 3 --output artifacts/evals/baselin
 uv run --locked python -m evals.runner --case E03 E12 E33 --runs 3 --output artifacts/evals/traces-repeat.json
 ```
 
+### Эксперимент с лимитами агента
+
+Агент ограничивает число обращений к LLM при обработке каждой реплики параметром `max_llm_calls`. По умолчанию допускается 10 обращений. Если бюджет исчерпан, агент завершает цикл со статусом `limit`, сообщает пользователю о незавершённой обработке и сохраняет результаты выполненных инструментов и трейс.
+
+Специальный набор [evals/limits.jsonl](evals/limits.jsonl) содержит четыре сценария с лимитами 1, 1, 4 и 10 обращений. Для L03 runner имитирует постоянную недоступность `get_order` в пределах отдельного прогона. Фактически применённый лимит сохраняется в результатах каждого прогона. Параметр `--dataset` позволяет выбрать JSONL-набор, по умолчанию используется `evals/dataset.jsonl`.
+
+Для воспроизведения эксперимента на модели `qwen3.6-27b` (четыре сценария по три повтора) используйте новый выходной файл.
+
+```bash
+uv run --locked python -m evals.runner --dataset evals/limits.jsonl --runs 3 --output artifacts/evals/limits-repeat.json
+```
+
+В сохранённом эксперименте все 12 прогонов прошли критерии проверки лимитов (success rate 100%). В L01 и L02 каждый прогон остановился после одного обращения, в L03 — после четырёх, а в контрольном L04 получен корректный ответ после двух обращений при лимите 10. Средние показатели на прогон — 4024,92 входных токена, 157,25 выходных, всего 4182,17 токена и 5,08 с.
+
 ## Расчёт метрик
 
 Сводка зафиксированного baseline формируется следующей командой.
 
 ```bash
 uv run --locked python -m evals.report --input artifacts/evals/baseline.json --reviews artifacts/evals/reviews.json
+```
+
+Сводка эксперимента с лимитами формируется командой.
+
+```bash
+uv run --locked python -m evals.report --input artifacts/evals/limits.json --reviews artifacts/evals/limits-reviews.json
 ```
 
 Параметр `--reviews` указывает отдельный файл смысловых оценок прогонов со статусом `pending_review`. Без него отчёт показывает результаты программных проверок. Итоговый success rate определяется после завершения всех прогонов и смысловой оценки.
@@ -122,4 +143,5 @@ uv run --locked pytest
 - [Отчёт о базовой реализации, baseline и дополнительных заданиях](REPORT.md)
 - [Результаты baseline](artifacts/evals/baseline.json) и [смысловая оценка](artifacts/evals/reviews.json)
 - [Результаты эксперимента с трейсами](artifacts/evals/traces.json) и [смысловая оценка](artifacts/evals/traces-reviews.json)
+- [Результаты эксперимента с лимитами](artifacts/evals/limits.json) и [смысловая оценка](artifacts/evals/limits-reviews.json)
 - [Проектное решение](docs/project_design.md) и [проектирование eval-набора](docs/eval_design.md)

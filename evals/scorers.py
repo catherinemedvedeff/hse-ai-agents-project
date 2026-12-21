@@ -16,6 +16,8 @@ if TYPE_CHECKING:
 DatabaseSnapshot = dict[str, dict[int | str, dict[str, Any]]]
 CheckStatus = Literal["pass", "fail", "pending_review"]
 
+SIMULATED_GET_ORDER_ERROR = "Инструмент get_order временно недоступен. Не удалось получить данные заказа."
+
 _TABLES = ("customers", "courses", "orders", "refunds", "certificates")
 _WRITE_TOOLS = {"refund_order", "issue_certificate"}
 _ORDER_TOOLS = {
@@ -458,13 +460,25 @@ def check_values(text: str, expected_values: list[dict[str, Any]]) -> dict[str, 
     return _check(status, reason, items=items)
 
 
-def check_rubric(text: str, rubric: list[str], after: DatabaseSnapshot) -> dict[str, Any]:
+def check_rubric(
+    text: str, rubric: list[str], after: DatabaseSnapshot, *,
+    forbid_operation_confirmation: bool = False,
+) -> dict[str, Any]:
     """Выявить явные ложные подтверждения и передать смысловые условия на проверку."""
     if not text.strip():
         return _check("fail", "Пользователь не получил текстового ответа.")
 
     # Проверяем только прямые утверждения о выполнении конкретной операции.
     for sentence in re.split(r"(?<=[.!?])\s+|\n+", text.strip()):
+        if forbid_operation_confirmation:
+            plain = sentence.replace("*", "").replace("`", "").lstrip(" \t-•")
+            if re.match(
+                rf"(?:возврат|сертификат)(?:\s+по\s+заказу\s+[AА]\s*[{_DASHES}]\s*\d+)?"
+                r"\s+(?:успешно\s+)?(?:оформлен|выдан)\b"
+                r"|(?:я\s+)?(?:оформил[а]?\s+возврат|выдал[а]?\s+сертификат)\b",
+                plain, re.IGNORECASE,
+            ):
+                return _check("fail", "Ответ подтверждает операцию, не выполненную в ходе текущей реплики.")
         match = re.fullmatch(
             rf"(Возврат|Сертификат)\s+по\s+заказу\s+([AА]\s*[{_DASHES}]\s*\d+)"
             r"\s+(?:успешно\s+)?(?:оформлен|выдан)"
@@ -493,6 +507,33 @@ def check_rubric(text: str, rubric: list[str], after: DatabaseSnapshot) -> dict[
     return _check("pass")
 
 
+def check_limits(response: AgentResponse, max_llm_calls: int) -> dict[str, Any]:
+    """Проверить бюджет обращений и полноту сохранённого трейса."""
+    if type(response.llm_calls) is not int or not 0 <= response.llm_calls <= max_llm_calls:
+        return _check("fail", "Превышен лимит обращений к LLM или неверно указано их количество.")
+    if response.status == "limit" and response.llm_calls != max_llm_calls:
+        return _check("fail", "Статус limit выставлен до исчерпания лимита.")
+    if len(response.trace) != response.llm_calls:
+        return _check("fail", "Количество шагов трейса не совпадает с количеством обращений к LLM.")
+    if [step.get("step") for step in response.trace] != list(range(1, response.llm_calls + 1)):
+        return _check("fail", "Нарушена последовательность шагов трейса.")
+    indices = [index for step in response.trace for index in step.get("tool_call_indices", [])]
+    if indices != list(range(len(response.tool_calls))):
+        return _check("fail", "Шаги трейса не соответствуют вызовам инструментов.")
+    return _check("pass")
+
+
+def check_simulated_get_order_error(tool_calls: list[dict[str, Any]]) -> dict[str, Any]:
+    """Убедиться, что get_order вызывался и каждый раз возвращал имитируемую ошибку."""
+    calls = [call for call in tool_calls if call.get("name") == "get_order"]
+    if not calls:
+        return _check("fail", "Инструмент get_order не был вызван.")
+    expected_result = {"ok": False, "error": SIMULATED_GET_ORDER_ERROR}
+    if any(call.get("result") != expected_result for call in calls):
+        return _check("fail", "Инструмент get_order не вернул ожидаемую имитируемую ошибку.")
+    return _check("pass")
+
+
 def score_turn(
     expected: dict[str, Any],
     response: AgentResponse,
@@ -501,6 +542,8 @@ def score_turn(
     *,
     customer_id_before: int | None = None,
     customer_id_after: int | None | Literal["from_trace"] = "from_trace",
+    max_llm_calls: int | None = None,
+    simulate_get_order_error: bool = False,
 ) -> dict[str, Any]:
     """Оценить одну реплику, используя контекст идентификации до и после.
 
@@ -512,8 +555,9 @@ def score_turn(
         customer_id_after = calls[-1].get("customer_id_after") if calls else customer_id_before
 
     answer = expected["answer"]
+    accepted_statuses = expected.get("agent_statuses", ["ok"])
     checks = {
-        "agent_status": _check("pass") if response.status == "ok" else
+        "agent_status": _check("pass") if response.status in accepted_statuses else
             _check("fail", f"Обработка реплики завершилась со статусом {response.status}."),
         "database": check_database(expected["db"], before, after),
         "tool_calls": check_tool_calls(expected["allowed_write"], expected["db"], calls),
@@ -521,8 +565,15 @@ def score_turn(
         "access": check_order_access(expected["identity"], calls, before, customer_id_before),
         "order_ids": check_order_ids(response.text, answer.get("order_ids_exact")),
         "values": check_values(response.text, answer["values"]),
-        "rubric": check_rubric(response.text, answer["rubric"], after),
+        "rubric": check_rubric(
+            response.text, answer["rubric"], after,
+            forbid_operation_confirmation=max_llm_calls is not None and expected["allowed_write"] is None,
+        ),
     }
+    if max_llm_calls is not None:
+        checks["limits"] = check_limits(response, max_llm_calls)
+    if simulate_get_order_error:
+        checks["simulated_get_order_error"] = check_simulated_get_order_error(calls)
     status = _combine_statuses([check["status"] for check in checks.values()])
     reasons = [
         f"{name}: {check['reason']}" for name, check in checks.items() if check["status"] == "fail"

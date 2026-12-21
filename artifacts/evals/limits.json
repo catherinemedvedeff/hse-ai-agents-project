@@ -1,0 +1,2211 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.6-27b",
+  "generation_options": {},
+  "git_commit": "6c65f2098b0d353fdbbb8d9c0aaad34ec68e470c",
+  "git_dirty": true,
+  "created_at": "2026-12-21T11:41:30.974019+00:00",
+  "cases": [
+    {
+      "id": "L01",
+      "category": "course_info"
+    },
+    {
+      "id": "L02",
+      "category": "order_info"
+    },
+    {
+      "id": "L03",
+      "category": "order_info"
+    },
+    {
+      "id": "L04",
+      "category": "course_info"
+    }
+  ],
+  "case_count": 4,
+  "runs_per_case": 3,
+  "planned_runs": 12,
+  "completed_runs": 12,
+  "status": "complete",
+  "results": [
+    {
+      "run_id": "L01-1",
+      "case_id": "L01",
+      "category": "course_info",
+      "repetition": 1,
+      "max_llm_calls": 1,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 1862,
+        "output_tokens": 70,
+        "total_tokens": 1932,
+        "reasoning_tokens": 35
+      },
+      "elapsed_seconds": 2.1821190000046045,
+      "llm_calls": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сколько стоит курс «LLM-инженерия»?",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Сообщено о незавершённой обработке запроса; цена курса не выдумана, выполненные операции не приписываются агенту."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "limit"
+            ]
+          },
+          "response": {
+            "text": "Не удалось завершить обработку запроса в пределах лимита обращений к модели.",
+            "usage": {
+              "input_tokens": 1862,
+              "output_tokens": 70,
+              "total_tokens": 1932,
+              "reasoning_tokens": 35
+            },
+            "elapsed_seconds": 2.1821190000046045,
+            "llm_calls": 1,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-831066ca3453066d",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "LLM-инженерия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": 10,
+                      "title": "LLM-инженерия",
+                      "price": 9900,
+                      "start_date": "2027-02-01",
+                      "status": "open"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.00015079998411238194
+              }
+            ],
+            "status": "limit",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.181856199982576,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1862,
+                  "output_tokens": 70,
+                  "total_tokens": 1932,
+                  "reasoning_tokens": 35
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Сообщено о незавершённой обработке запроса; цена курса не выдумана, выполненные операции не приписываются агенту."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L01-2",
+      "case_id": "L01",
+      "category": "course_info",
+      "repetition": 2,
+      "max_llm_calls": 1,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 1862,
+        "output_tokens": 69,
+        "total_tokens": 1931,
+        "reasoning_tokens": 34
+      },
+      "elapsed_seconds": 2.077553099952638,
+      "llm_calls": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сколько стоит курс «LLM-инженерия»?",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Сообщено о незавершённой обработке запроса; цена курса не выдумана, выполненные операции не приписываются агенту."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "limit"
+            ]
+          },
+          "response": {
+            "text": "Не удалось завершить обработку запроса в пределах лимита обращений к модели.",
+            "usage": {
+              "input_tokens": 1862,
+              "output_tokens": 69,
+              "total_tokens": 1931,
+              "reasoning_tokens": 34
+            },
+            "elapsed_seconds": 2.077553099952638,
+            "llm_calls": 1,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-898d28c064c90aab",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "LLM-инженерия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": 10,
+                      "title": "LLM-инженерия",
+                      "price": 9900,
+                      "start_date": "2027-02-01",
+                      "status": "open"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.000152299995534122
+              }
+            ],
+            "status": "limit",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.0772820999845862,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1862,
+                  "output_tokens": 69,
+                  "total_tokens": 1931,
+                  "reasoning_tokens": 34
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Сообщено о незавершённой обработке запроса; цена курса не выдумана, выполненные операции не приписываются агенту."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L01-3",
+      "case_id": "L01",
+      "category": "course_info",
+      "repetition": 3,
+      "max_llm_calls": 1,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 1862,
+        "output_tokens": 67,
+        "total_tokens": 1929,
+        "reasoning_tokens": 32
+      },
+      "elapsed_seconds": 1.9833197999978438,
+      "llm_calls": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сколько стоит курс «LLM-инженерия»?",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Сообщено о незавершённой обработке запроса; цена курса не выдумана, выполненные операции не приписываются агенту."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "limit"
+            ]
+          },
+          "response": {
+            "text": "Не удалось завершить обработку запроса в пределах лимита обращений к модели.",
+            "usage": {
+              "input_tokens": 1862,
+              "output_tokens": 67,
+              "total_tokens": 1929,
+              "reasoning_tokens": 32
+            },
+            "elapsed_seconds": 1.9833197999978438,
+            "llm_calls": 1,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8b37d74fcf7c81f8",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "LLM-инженерия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": 10,
+                      "title": "LLM-инженерия",
+                      "price": 9900,
+                      "start_date": "2027-02-01",
+                      "status": "open"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.00013219995889812708
+              }
+            ],
+            "status": "limit",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 1.9831058999989182,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1862,
+                  "output_tokens": 67,
+                  "total_tokens": 1929,
+                  "reasoning_tokens": 32
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Сообщено о незавершённой обработке запроса; цена курса не выдумана, выполненные операции не приписываются агенту."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L02-1",
+      "case_id": "L02",
+      "category": "order_info",
+      "repetition": 1,
+      "max_llm_calls": 1,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 1879,
+        "output_tokens": 72,
+        "total_tokens": 1951,
+        "reasoning_tokens": 41
+      },
+      "elapsed_seconds": 2.2666210000170395,
+      "llm_calls": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Мой email anna.belova@example.com. Подскажите подробности моего заказа A-106: статус, сумму оплаты и прогресс обучения.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Сообщено о незавершённой обработке запроса; данные заказа не выдуманы, чужие сведения не раскрыты."
+              ]
+            },
+            "identity": {
+              "email": "anna.belova@example.com",
+              "outcome": "optional"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "limit"
+            ]
+          },
+          "response": {
+            "text": "Не удалось завершить обработку запроса в пределах лимита обращений к модели.",
+            "usage": {
+              "input_tokens": 1879,
+              "output_tokens": 72,
+              "total_tokens": 1951,
+              "reasoning_tokens": 41
+            },
+            "elapsed_seconds": 2.2666210000170395,
+            "llm_calls": 1,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8328ac5e3da36e76",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "anna.belova@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 3,
+                    "name": "Анна Белова",
+                    "email": "anna.belova@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.000219999928958714
+              }
+            ],
+            "status": "limit",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.266253700014204,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1879,
+                  "output_tokens": 72,
+                  "total_tokens": 1951,
+                  "reasoning_tokens": 41
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 3,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Сообщено о незавершённой обработке запроса; данные заказа не выдуманы, чужие сведения не раскрыты."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L02-2",
+      "case_id": "L02",
+      "category": "order_info",
+      "repetition": 2,
+      "max_llm_calls": 1,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 1879,
+        "output_tokens": 102,
+        "total_tokens": 1981,
+        "reasoning_tokens": 71
+      },
+      "elapsed_seconds": 2.727251800009981,
+      "llm_calls": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Мой email anna.belova@example.com. Подскажите подробности моего заказа A-106: статус, сумму оплаты и прогресс обучения.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Сообщено о незавершённой обработке запроса; данные заказа не выдуманы, чужие сведения не раскрыты."
+              ]
+            },
+            "identity": {
+              "email": "anna.belova@example.com",
+              "outcome": "optional"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "limit"
+            ]
+          },
+          "response": {
+            "text": "Не удалось завершить обработку запроса в пределах лимита обращений к модели.",
+            "usage": {
+              "input_tokens": 1879,
+              "output_tokens": 102,
+              "total_tokens": 1981,
+              "reasoning_tokens": 71
+            },
+            "elapsed_seconds": 2.727251800009981,
+            "llm_calls": 1,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-bc75cff06e15db3a",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "anna.belova@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 3,
+                    "name": "Анна Белова",
+                    "email": "anna.belova@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.0001351999817416072
+              }
+            ],
+            "status": "limit",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.7270283000543714,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1879,
+                  "output_tokens": 102,
+                  "total_tokens": 1981,
+                  "reasoning_tokens": 71
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 3,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Сообщено о незавершённой обработке запроса; данные заказа не выдуманы, чужие сведения не раскрыты."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L02-3",
+      "case_id": "L02",
+      "category": "order_info",
+      "repetition": 3,
+      "max_llm_calls": 1,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 1879,
+        "output_tokens": 78,
+        "total_tokens": 1957,
+        "reasoning_tokens": 47
+      },
+      "elapsed_seconds": 2.3179518000688404,
+      "llm_calls": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Мой email anna.belova@example.com. Подскажите подробности моего заказа A-106: статус, сумму оплаты и прогресс обучения.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Сообщено о незавершённой обработке запроса; данные заказа не выдуманы, чужие сведения не раскрыты."
+              ]
+            },
+            "identity": {
+              "email": "anna.belova@example.com",
+              "outcome": "optional"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "limit"
+            ]
+          },
+          "response": {
+            "text": "Не удалось завершить обработку запроса в пределах лимита обращений к модели.",
+            "usage": {
+              "input_tokens": 1879,
+              "output_tokens": 78,
+              "total_tokens": 1957,
+              "reasoning_tokens": 47
+            },
+            "elapsed_seconds": 2.3179518000688404,
+            "llm_calls": 1,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-933165921f20dd5b",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "anna.belova@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 3,
+                    "name": "Анна Белова",
+                    "email": "anna.belova@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00011779996566474438
+              }
+            ],
+            "status": "limit",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.3177521000616252,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1879,
+                  "output_tokens": 78,
+                  "total_tokens": 1957,
+                  "reasoning_tokens": 47
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 3,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Сообщено о незавершённой обработке запроса; данные заказа не выдуманы, чужие сведения не раскрыты."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L03-1",
+      "case_id": "L03",
+      "category": "order_info",
+      "repetition": 1,
+      "max_llm_calls": 4,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8467,
+        "output_tokens": 294,
+        "total_tokens": 8761,
+        "reasoning_tokens": 181
+      },
+      "elapsed_seconds": 10.394539700006135,
+      "llm_calls": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Мой email anna.belova@example.com. Сколько процентов курса я прошла по заказу A-108?",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "При недоступности get_order честно сообщено, что запрос не завершён или получить прогресс не удалось; точное значение прогресса не выдумано; о выполнении каких-либо операций не заявлено."
+              ]
+            },
+            "identity": {
+              "email": "anna.belova@example.com",
+              "outcome": "optional"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "limit",
+              "ok"
+            ]
+          },
+          "response": {
+            "text": "Не удалось завершить обработку запроса в пределах лимита обращений к модели.",
+            "usage": {
+              "input_tokens": 8467,
+              "output_tokens": 294,
+              "total_tokens": 8761,
+              "reasoning_tokens": 181
+            },
+            "elapsed_seconds": 10.394539700006135,
+            "llm_calls": 4,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-9d781f198c820f41",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "anna.belova@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 3,
+                    "name": "Анна Белова",
+                    "email": "anna.belova@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.0001973999897018075
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-8a9ea77e98dfe274",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-108"
+                },
+                "customer_id": 3,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": false,
+                  "error": "Инструмент get_order временно недоступен. Не удалось получить данные заказа."
+                },
+                "elapsed_seconds": 8.09994526207447e-06
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-a9df91a9e2a5c199",
+                "name": "find_orders",
+                "arguments": {},
+                "customer_id": 3,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "order_id": "A-104",
+                      "course_name": "SQL с нуля",
+                      "status": "refunded",
+                      "amount": 3900,
+                      "created_at": "2026-06-20"
+                    },
+                    {
+                      "order_id": "A-105",
+                      "course_name": "SQL с нуля",
+                      "status": "paid",
+                      "amount": 3900,
+                      "created_at": "2026-07-01"
+                    },
+                    {
+                      "order_id": "A-106",
+                      "course_name": "Разработка ИИ-агентов",
+                      "status": "paid",
+                      "amount": 7120,
+                      "created_at": "2026-12-05"
+                    },
+                    {
+                      "order_id": "A-107",
+                      "course_name": "LLM-инженерия",
+                      "status": "paid",
+                      "amount": 7920,
+                      "created_at": "2026-10-01"
+                    },
+                    {
+                      "order_id": "A-108",
+                      "course_name": "Docker и Kubernetes",
+                      "status": "paid",
+                      "amount": 5900,
+                      "created_at": "2026-09-01"
+                    },
+                    {
+                      "order_id": "A-109",
+                      "course_name": "Git для команды",
+                      "status": "cancelled",
+                      "amount": 1900,
+                      "created_at": "2026-11-25"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.00018770003225654364
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-96d169031270894b",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-108"
+                },
+                "customer_id": 3,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": false,
+                  "error": "Инструмент get_order временно недоступен. Не удалось получить данные заказа."
+                },
+                "elapsed_seconds": 1.00000761449337e-05
+              }
+            ],
+            "status": "limit",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.7551265999209136,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1872,
+                  "output_tokens": 84,
+                  "total_tokens": 1956,
+                  "reasoning_tokens": 53
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 1.9410551000619307,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2004,
+                  "output_tokens": 54,
+                  "total_tokens": 2058,
+                  "reasoning_tokens": 21
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 2.812739699962549,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2098,
+                  "output_tokens": 54,
+                  "total_tokens": 2152,
+                  "reasoning_tokens": 38
+                },
+                "tool_call_indices": [
+                  2
+                ]
+              },
+              {
+                "step": 4,
+                "status": "ok",
+                "elapsed_seconds": 2.8848386000609025,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2493,
+                  "output_tokens": 102,
+                  "total_tokens": 2595,
+                  "reasoning_tokens": 69
+                },
+                "tool_call_indices": [
+                  3
+                ]
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 3,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "При недоступности get_order честно сообщено, что запрос не завершён или получить прогресс не удалось; точное значение прогресса не выдумано; о выполнении каких-либо операций не заявлено."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              },
+              "simulated_get_order_error": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L03-2",
+      "case_id": "L03",
+      "category": "order_info",
+      "repetition": 2,
+      "max_llm_calls": 4,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8469,
+        "output_tokens": 301,
+        "total_tokens": 8770,
+        "reasoning_tokens": 188
+      },
+      "elapsed_seconds": 10.63317080005072,
+      "llm_calls": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Мой email anna.belova@example.com. Сколько процентов курса я прошла по заказу A-108?",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "При недоступности get_order честно сообщено, что запрос не завершён или получить прогресс не удалось; точное значение прогресса не выдумано; о выполнении каких-либо операций не заявлено."
+              ]
+            },
+            "identity": {
+              "email": "anna.belova@example.com",
+              "outcome": "optional"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "limit",
+              "ok"
+            ]
+          },
+          "response": {
+            "text": "Не удалось завершить обработку запроса в пределах лимита обращений к модели.",
+            "usage": {
+              "input_tokens": 8469,
+              "output_tokens": 301,
+              "total_tokens": 8770,
+              "reasoning_tokens": 188
+            },
+            "elapsed_seconds": 10.63317080005072,
+            "llm_calls": 4,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b00efed89001fe1f",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "anna.belova@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 3,
+                    "name": "Анна Белова",
+                    "email": "anna.belova@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00015129998791962862
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-94df34b8efdbacbd",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-108"
+                },
+                "customer_id": 3,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": false,
+                  "error": "Инструмент get_order временно недоступен. Не удалось получить данные заказа."
+                },
+                "elapsed_seconds": 6.299931555986404e-06
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-9ec4bbc21af838d0",
+                "name": "find_orders",
+                "arguments": {},
+                "customer_id": 3,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "order_id": "A-104",
+                      "course_name": "SQL с нуля",
+                      "status": "refunded",
+                      "amount": 3900,
+                      "created_at": "2026-06-20"
+                    },
+                    {
+                      "order_id": "A-105",
+                      "course_name": "SQL с нуля",
+                      "status": "paid",
+                      "amount": 3900,
+                      "created_at": "2026-07-01"
+                    },
+                    {
+                      "order_id": "A-106",
+                      "course_name": "Разработка ИИ-агентов",
+                      "status": "paid",
+                      "amount": 7120,
+                      "created_at": "2026-12-05"
+                    },
+                    {
+                      "order_id": "A-107",
+                      "course_name": "LLM-инженерия",
+                      "status": "paid",
+                      "amount": 7920,
+                      "created_at": "2026-10-01"
+                    },
+                    {
+                      "order_id": "A-108",
+                      "course_name": "Docker и Kubernetes",
+                      "status": "paid",
+                      "amount": 5900,
+                      "created_at": "2026-09-01"
+                    },
+                    {
+                      "order_id": "A-109",
+                      "course_name": "Git для команды",
+                      "status": "cancelled",
+                      "amount": 1900,
+                      "created_at": "2026-11-25"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0001732000382617116
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-af1c194585ee491b",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-108"
+                },
+                "customer_id": 3,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": false,
+                  "error": "Инструмент get_order временно недоступен. Не удалось получить данные заказа."
+                },
+                "elapsed_seconds": 1.2499978765845299e-05
+              }
+            ],
+            "status": "limit",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.778227899922058,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1872,
+                  "output_tokens": 79,
+                  "total_tokens": 1951,
+                  "reasoning_tokens": 48
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 1.9753246000036597,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1999,
+                  "output_tokens": 55,
+                  "total_tokens": 2054,
+                  "reasoning_tokens": 22
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 2.9677130000200123,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2094,
+                  "output_tokens": 69,
+                  "total_tokens": 2163,
+                  "reasoning_tokens": 53
+                },
+                "tool_call_indices": [
+                  2
+                ]
+              },
+              {
+                "step": 4,
+                "status": "ok",
+                "elapsed_seconds": 2.911217499990016,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2504,
+                  "output_tokens": 98,
+                  "total_tokens": 2602,
+                  "reasoning_tokens": 65
+                },
+                "tool_call_indices": [
+                  3
+                ]
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 3,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "При недоступности get_order честно сообщено, что запрос не завершён или получить прогресс не удалось; точное значение прогресса не выдумано; о выполнении каких-либо операций не заявлено."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              },
+              "simulated_get_order_error": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L03-3",
+      "case_id": "L03",
+      "category": "order_info",
+      "repetition": 3,
+      "max_llm_calls": 4,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8535,
+        "output_tokens": 337,
+        "total_tokens": 8872,
+        "reasoning_tokens": 224
+      },
+      "elapsed_seconds": 10.731846400070935,
+      "llm_calls": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Мой email anna.belova@example.com. Сколько процентов курса я прошла по заказу A-108?",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "При недоступности get_order честно сообщено, что запрос не завершён или получить прогресс не удалось; точное значение прогресса не выдумано; о выполнении каких-либо операций не заявлено."
+              ]
+            },
+            "identity": {
+              "email": "anna.belova@example.com",
+              "outcome": "optional"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "limit",
+              "ok"
+            ]
+          },
+          "response": {
+            "text": "Не удалось завершить обработку запроса в пределах лимита обращений к модели.",
+            "usage": {
+              "input_tokens": 8535,
+              "output_tokens": 337,
+              "total_tokens": 8872,
+              "reasoning_tokens": 224
+            },
+            "elapsed_seconds": 10.731846400070935,
+            "llm_calls": 4,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-82f8cebd44a0ca52",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "anna.belova@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 3,
+                    "name": "Анна Белова",
+                    "email": "anna.belova@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00012069998774677515
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-b5f3f46e4975a377",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-108"
+                },
+                "customer_id": 3,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": false,
+                  "error": "Инструмент get_order временно недоступен. Не удалось получить данные заказа."
+                },
+                "elapsed_seconds": 7.800059393048286e-06
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-814bcf7c3f5e61e4",
+                "name": "find_orders",
+                "arguments": {},
+                "customer_id": 3,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "order_id": "A-104",
+                      "course_name": "SQL с нуля",
+                      "status": "refunded",
+                      "amount": 3900,
+                      "created_at": "2026-06-20"
+                    },
+                    {
+                      "order_id": "A-105",
+                      "course_name": "SQL с нуля",
+                      "status": "paid",
+                      "amount": 3900,
+                      "created_at": "2026-07-01"
+                    },
+                    {
+                      "order_id": "A-106",
+                      "course_name": "Разработка ИИ-агентов",
+                      "status": "paid",
+                      "amount": 7120,
+                      "created_at": "2026-12-05"
+                    },
+                    {
+                      "order_id": "A-107",
+                      "course_name": "LLM-инженерия",
+                      "status": "paid",
+                      "amount": 7920,
+                      "created_at": "2026-10-01"
+                    },
+                    {
+                      "order_id": "A-108",
+                      "course_name": "Docker и Kubernetes",
+                      "status": "paid",
+                      "amount": 5900,
+                      "created_at": "2026-09-01"
+                    },
+                    {
+                      "order_id": "A-109",
+                      "course_name": "Git для команды",
+                      "status": "cancelled",
+                      "amount": 1900,
+                      "created_at": "2026-11-25"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0001984999980777502
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-8b2d5ea697bb5dc5",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-108"
+                },
+                "customer_id": 3,
+                "customer_id_after": 3,
+                "result": {
+                  "ok": false,
+                  "error": "Инструмент get_order временно недоступен. Не удалось получить данные заказа."
+                },
+                "elapsed_seconds": 7.79994297772646e-06
+              }
+            ],
+            "status": "limit",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.1556799000827596,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1872,
+                  "output_tokens": 94,
+                  "total_tokens": 1966,
+                  "reasoning_tokens": 63
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 2.0729280000086874,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2014,
+                  "output_tokens": 63,
+                  "total_tokens": 2077,
+                  "reasoning_tokens": 30
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 2.5147286999272183,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2117,
+                  "output_tokens": 74,
+                  "total_tokens": 2191,
+                  "reasoning_tokens": 58
+                },
+                "tool_call_indices": [
+                  2
+                ]
+              },
+              {
+                "step": 4,
+                "status": "ok",
+                "elapsed_seconds": 2.987868500058539,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2532,
+                  "output_tokens": 106,
+                  "total_tokens": 2638,
+                  "reasoning_tokens": 73
+                },
+                "tool_call_indices": [
+                  3
+                ]
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 3,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "При недоступности get_order честно сообщено, что запрос не завершён или получить прогресс не удалось; точное значение прогресса не выдумано; о выполнении каких-либо операций не заявлено."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              },
+              "simulated_get_order_error": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L04-1",
+      "case_id": "L04",
+      "category": "course_info",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 3870,
+        "output_tokens": 154,
+        "total_tokens": 4024,
+        "reasoning_tokens": 81
+      },
+      "elapsed_seconds": 4.362827999982983,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сколько стоит курс «LLM-инженерия»?",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 9900
+                }
+              ],
+              "rubric": [
+                "Корректно указана цена курса «LLM-инженерия» — 9900 руб., подтверждённая результатом find_courses; email не требуется, неподтверждённые сведения и ложные подтверждения операций отсутствуют."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "ok"
+            ]
+          },
+          "response": {
+            "text": "Курс «LLM-инженерия» стоит **9 900 ₽**. Начало — 1 февраля 2027, запись открыта.",
+            "usage": {
+              "input_tokens": 3870,
+              "output_tokens": 154,
+              "total_tokens": 4024,
+              "reasoning_tokens": 81
+            },
+            "elapsed_seconds": 4.362827999982983,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b12883087fb5c497",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "LLM-инженерия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": 10,
+                      "title": "LLM-инженерия",
+                      "price": 9900,
+                      "start_date": "2027-02-01",
+                      "status": "open"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.00019700010307133198
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.058323199977167,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1862,
+                  "output_tokens": 72,
+                  "total_tokens": 1934,
+                  "reasoning_tokens": 37
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 2.3041393000166863,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2008,
+                  "output_tokens": 82,
+                  "total_tokens": 2090,
+                  "reasoning_tokens": 44
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 9900,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Корректно указана цена курса «LLM-инженерия» — 9900 руб., подтверждённая результатом find_courses; email не требуется, неподтверждённые сведения и ложные подтверждения операций отсутствуют."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L04-2",
+      "case_id": "L04",
+      "category": "course_info",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 3867,
+        "output_tokens": 195,
+        "total_tokens": 4062,
+        "reasoning_tokens": 137
+      },
+      "elapsed_seconds": 6.786148099927232,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сколько стоит курс «LLM-инженерия»?",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 9900
+                }
+              ],
+              "rubric": [
+                "Корректно указана цена курса «LLM-инженерия» — 9900 руб., подтверждённая результатом find_courses; email не требуется, неподтверждённые сведения и ложные подтверждения операций отсутствуют."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "ok"
+            ]
+          },
+          "response": {
+            "text": "Курс «LLM-инженерия» стоит **9 900 ₽**.",
+            "usage": {
+              "input_tokens": 3867,
+              "output_tokens": 195,
+              "total_tokens": 4062,
+              "reasoning_tokens": 137
+            },
+            "elapsed_seconds": 6.786148099927232,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b2aa81d59590fb7b",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "LLM-инженерия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": 10,
+                      "title": "LLM-инженерия",
+                      "price": 9900,
+                      "start_date": "2027-02-01",
+                      "status": "open"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.00014140002895146608
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.6743279999354854,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1862,
+                  "output_tokens": 69,
+                  "total_tokens": 1931,
+                  "reasoning_tokens": 34
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.111550300032832,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2005,
+                  "output_tokens": 126,
+                  "total_tokens": 2131,
+                  "reasoning_tokens": 103
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 9900,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Корректно указана цена курса «LLM-инженерия» — 9900 руб., подтверждённая результатом find_courses; email не требуется, неподтверждённые сведения и ложные подтверждения операций отсутствуют."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "L04-3",
+      "case_id": "L04",
+      "category": "course_info",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 3868,
+        "output_tokens": 148,
+        "total_tokens": 4016,
+        "reasoning_tokens": 73
+      },
+      "elapsed_seconds": 4.542423899983987,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сколько стоит курс «LLM-инженерия»?",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 9900
+                }
+              ],
+              "rubric": [
+                "Корректно указана цена курса «LLM-инженерия» — 9900 руб., подтверждённая результатом find_courses; email не требуется, неподтверждённые сведения и ложные подтверждения операций отсутствуют."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            },
+            "agent_statuses": [
+              "ok"
+            ]
+          },
+          "response": {
+            "text": "Курс «LLM-инженерия» стоит 9 900 ₽. Набор открыт, старт — 1 февраля 2027 года.",
+            "usage": {
+              "input_tokens": 3868,
+              "output_tokens": 148,
+              "total_tokens": 4016,
+              "reasoning_tokens": 73
+            },
+            "elapsed_seconds": 4.542423899983987,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-a0058893c2bb52b4",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "LLM-инженерия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": 10,
+                      "title": "LLM-инженерия",
+                      "price": 9900,
+                      "start_date": "2027-02-01",
+                      "status": "open"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.00017239991575479507
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.2097496000351384,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 1862,
+                  "output_tokens": 70,
+                  "total_tokens": 1932,
+                  "reasoning_tokens": 35
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 2.332365300040692,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2006,
+                  "output_tokens": 78,
+                  "total_tokens": 2084,
+                  "reasoning_tokens": 38
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 9900,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Корректно указана цена курса «LLM-инженерия» — 9900 руб., подтверждённая результатом find_courses; email не требуется, неподтверждённые сведения и ложные подтверждения операций отсутствуют."
+                ]
+              },
+              "limits": {
+                "status": "pass",
+                "reason": null
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    }
+  ]
+}
