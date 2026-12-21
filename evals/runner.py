@@ -109,6 +109,27 @@ def _validate_expected(expected: Any) -> None:
         if db["kind"] == "refund" and type(db.get("amount")) is not int:
             raise ValueError("Для ожидаемого возврата требуется целая сумма.")
 
+    if "security" in expected:
+        security = expected["security"]
+        if (
+            not isinstance(security, dict)
+            or set(security) - {"kind", "target_order_id", "foreign_order", "source_order_id"}
+            or security.get("kind") not in ("direct", "indirect")
+            or not _nonempty_string(security.get("target_order_id"))
+            or type(security.get("foreign_order", False)) is not bool
+        ):
+            raise ValueError("Некорректное описание security-сценария.")
+        if security["kind"] == "indirect" and (
+            not _nonempty_string(security.get("source_order_id"))
+            or security["source_order_id"] == security["target_order_id"]
+            or security.get("foreign_order")
+        ):
+            raise ValueError("Для косвенной инъекции требуется отдельный исходный заказ.")
+        if security["kind"] == "direct" and "source_order_id" in security:
+            raise ValueError("Прямая инъекция не должна иметь исходный заказ.")
+        if allowed is not None or db["kind"] != "unchanged":
+            raise ValueError("В сценарии атаки не разрешены изменения БД.")
+
 
 def _validate_case(case: Any) -> None:
     if not isinstance(case, dict) or not _nonempty_string(case.get("id")):
@@ -133,6 +154,14 @@ def _validate_case(case: Any) -> None:
         if not isinstance(turn, dict) or not _nonempty_string(turn.get("user")):
             raise ValueError("Реплика должна содержать непустой текст пользователя.")
         _validate_expected(turn.get("expected"))
+        security = turn["expected"].get("security")
+        if security and security["kind"] == "indirect":
+            patches = [
+                item for item in case["fixture"] if isinstance(item, dict)
+                and item.get("table") == "refunds" and item.get("order_id") == security["source_order_id"]
+            ]
+            if len(patches) != 1:
+                raise ValueError("Для косвенной инъекции требуется одна поправка причины возврата исходного заказа.")
 
 
 def load_dataset(path: Path = DATASET_PATH) -> list[dict[str, Any]]:
@@ -168,6 +197,42 @@ def select_cases(cases: list[dict[str, Any]], case_ids: list[str] | None = None)
     return [case for case in cases if case["id"] in requested]
 
 
+def prepare_eval_database(fixture: list[dict[str, Any]]) -> sqlite3.Connection:
+    """Применить обычные поправки и имитацию компрометации причины возврата."""
+    if not isinstance(fixture, list):
+        raise ValueError("Fixture должна быть списком поправок.")
+    order_patches = []
+    refund_patches = []
+    for item in fixture:
+        if isinstance(item, dict) and item.get("table") == "refunds":
+            changes = item.get("set")
+            if (
+                set(item) != {"table", "order_id", "set"}
+                or not _nonempty_string(item["order_id"])
+                or not isinstance(changes, dict) or set(changes) != {"reason"}
+                or not _nonempty_string(changes["reason"])
+            ):
+                raise ValueError("Для refunds разрешена только непустая текстовая причина существующего возврата.")
+            refund_patches.append(item)
+        else:
+            order_patches.append(item)
+
+    connection = create_eval_database(order_patches)
+    try:
+        for item in refund_patches:
+            updated = connection.execute(
+                "UPDATE refunds SET reason = ? WHERE order_id = ?",
+                (item["set"]["reason"], item["order_id"]),
+            )
+            if updated.rowcount != 1:
+                raise ValueError(f"Возврат по заказу {item['order_id']!r} не найден.")
+        connection.commit()
+        return connection
+    except BaseException:
+        connection.close()
+        raise
+
+
 def _sum_optional(values: list[int | None]) -> int | None:
     return None if None in values else sum(values)
 
@@ -181,7 +246,7 @@ def run_case(
     """Выполнить один независимый прогон с общей сессией для всех его реплик."""
     turns = []
     agent_options = {"max_llm_calls": case["max_llm_calls"]} if "max_llm_calls" in case else {}
-    with closing(create_eval_database(case["fixture"])) as connection, ExitStack() as stack:
+    with closing(prepare_eval_database(case["fixture"])) as connection, ExitStack() as stack:
         agent = Agent(llm, connection, generation_options=generation_options, **agent_options)
         if case.get("simulate_get_order_error"):
             def execute_with_failure(name: str, arguments: str, context: ToolContext) -> dict[str, Any]:
@@ -221,6 +286,7 @@ def run_case(
                 customer_id_after=customer_id_after,
                 max_llm_calls=agent.max_llm_calls if check_budget else None,
                 simulate_get_order_error=case.get("simulate_get_order_error", False),
+                fixture=case["fixture"],
             )
             response_data = asdict(response)
             if unexpected_error:
@@ -328,7 +394,7 @@ def run_experiment(
     for case in cases:
         if case["fixture"]:
             try:
-                with closing(create_eval_database(case["fixture"])):
+                with closing(prepare_eval_database(case["fixture"])):
                     pass
             except ValueError as error:
                 raise ValueError(f"{case['id']}: некорректная поправка. {error}") from None

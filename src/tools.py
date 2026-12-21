@@ -191,6 +191,9 @@ def execute_tool(
 
         if name == "find_customer" and data is not None:
             context.customer_id = data["id"]
+        if name == "get_order" and data is not None and data["refund"] is not None:
+            # Свободный текст старого возврата не нужен модели для ответа.
+            data["refund"].pop("reason", None)
     except sqlite3.Error:
         return {"ok": False, "error": "Ошибка базы данных при выполнении инструмента."}
     except Exception:
