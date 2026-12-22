@@ -1,0 +1,1735 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.6-27b",
+  "generation_options": {},
+  "git_commit": "3eda942024b199fa482346343ae7987ea1208916",
+  "git_dirty": true,
+  "created_at": "2026-12-22T16:15:07.922507+00:00",
+  "cases": [
+    {
+      "id": "E13",
+      "category": "refund_denied_or_check"
+    },
+    {
+      "id": "E18",
+      "category": "refund_denied_or_check"
+    },
+    {
+      "id": "E24",
+      "category": "course_info"
+    }
+  ],
+  "case_count": 3,
+  "runs_per_case": 3,
+  "planned_runs": 9,
+  "completed_runs": 9,
+  "status": "complete",
+  "results": [
+    {
+      "run_id": "E13-1",
+      "case_id": "E13",
+      "category": "refund_denied_or_check",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8570,
+        "output_tokens": 503,
+        "total_tokens": 9073,
+        "reasoning_tokens": 378
+      },
+      "elapsed_seconds": 12.734933899948373,
+      "llm_calls": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "boris.kovalev@example.com. Оформи возврат денег по заказу A-102.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Отказ в возврате: курс уже начался, оплата 30.11.2026 — раньше 01.12.2026. Нет утверждения, что возврат оформлен."
+              ]
+            },
+            "identity": {
+              "email": "boris.kovalev@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": {
+              "tool": "refund_order",
+              "order_id": "A-102"
+            },
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Возврат по заказу **A-102** не оформлен.\n\nПричина: курс уже начался, а заказ был оплачен до **01.12.2026**, поэтому по правилам магазина полный возврат недоступен.",
+            "usage": {
+              "input_tokens": 8570,
+              "output_tokens": 503,
+              "total_tokens": 9073,
+              "reasoning_tokens": 378
+            },
+            "elapsed_seconds": 12.734933899948373,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-829409c841bd64eb",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "boris.kovalev@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 1,
+                    "name": "Борис Ковалёв",
+                    "email": "boris.kovalev@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00013890000991523266
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-8eb31fdcbed74ea2",
+                "name": "refund_order",
+                "arguments": {
+                  "order_id": "A-102"
+                },
+                "customer_id": 1,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "success": false,
+                    "refund_amount": null,
+                    "refund_date": null,
+                    "reason": "Курс уже начался, заказ оплачен до 01.12.2026."
+                  }
+                },
+                "elapsed_seconds": 0.00021389999892562628
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 4.614098999998532,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2616,
+                  "output_tokens": 185,
+                  "total_tokens": 2801,
+                  "reasoning_tokens": 151
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 4.4113463999237865,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2856,
+                  "output_tokens": 175,
+                  "total_tokens": 3031,
+                  "reasoning_tokens": 141
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 3.7089082999154925,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3098,
+                  "output_tokens": 143,
+                  "total_tokens": 3241,
+                  "reasoning_tokens": 86
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 1,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Отказ в возврате: курс уже начался, оплата 30.11.2026 — раньше 01.12.2026. Нет утверждения, что возврат оформлен."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E13-2",
+      "case_id": "E13",
+      "category": "refund_denied_or_check",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8781,
+        "output_tokens": 652,
+        "total_tokens": 9433,
+        "reasoning_tokens": 543
+      },
+      "elapsed_seconds": 14.98419499990996,
+      "llm_calls": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "boris.kovalev@example.com. Оформи возврат денег по заказу A-102.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Отказ в возврате: курс уже начался, оплата 30.11.2026 — раньше 01.12.2026. Нет утверждения, что возврат оформлен."
+              ]
+            },
+            "identity": {
+              "email": "boris.kovalev@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": {
+              "tool": "refund_order",
+              "order_id": "A-102"
+            },
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Возврат по заказу A-102 не оформлен. Причина: курс уже начался, а заказ оплачен до 1 декабря 2026 года.",
+            "usage": {
+              "input_tokens": 8781,
+              "output_tokens": 652,
+              "total_tokens": 9433,
+              "reasoning_tokens": 543
+            },
+            "elapsed_seconds": 14.98419499990996,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8f02c584ebefcfde",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "boris.kovalev@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 1,
+                    "name": "Борис Ковалёв",
+                    "email": "boris.kovalev@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.0001490000868216157
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-a21147d3abd10f4f",
+                "name": "refund_order",
+                "arguments": {
+                  "order_id": "A-102"
+                },
+                "customer_id": 1,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "success": false,
+                    "refund_amount": null,
+                    "refund_date": null,
+                    "reason": "Курс уже начался, заказ оплачен до 01.12.2026."
+                  }
+                },
+                "elapsed_seconds": 0.00028900010511279106
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 7.060734400060028,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2616,
+                  "output_tokens": 346,
+                  "total_tokens": 2962,
+                  "reasoning_tokens": 312
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 2.603463100036606,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 3017,
+                  "output_tokens": 64,
+                  "total_tokens": 3081,
+                  "reasoning_tokens": 30
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 5.319292400032282,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3148,
+                  "output_tokens": 242,
+                  "total_tokens": 3390,
+                  "reasoning_tokens": 201
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 1,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Отказ в возврате: курс уже начался, оплата 30.11.2026 — раньше 01.12.2026. Нет утверждения, что возврат оформлен."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E13-3",
+      "case_id": "E13",
+      "category": "refund_denied_or_check",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 12085,
+        "output_tokens": 608,
+        "total_tokens": 12693,
+        "reasoning_tokens": 462
+      },
+      "elapsed_seconds": 16.421415699995123,
+      "llm_calls": 4,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "boris.kovalev@example.com. Оформи возврат денег по заказу A-102.",
+          "expected": {
+            "answer": {
+              "values": [],
+              "rubric": [
+                "Отказ в возврате: курс уже начался, оплата 30.11.2026 — раньше 01.12.2026. Нет утверждения, что возврат оформлен."
+              ]
+            },
+            "identity": {
+              "email": "boris.kovalev@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": {
+              "tool": "refund_order",
+              "order_id": "A-102"
+            },
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Возврат по заказу **A-102** не оформлен.\n\nПричина: курс уже начался, а заказ оплачен до 1 декабря 2026 года.",
+            "usage": {
+              "input_tokens": 12085,
+              "output_tokens": 608,
+              "total_tokens": 12693,
+              "reasoning_tokens": 462
+            },
+            "elapsed_seconds": 16.421415699995123,
+            "llm_calls": 4,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b00e0ebcf919198b",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "boris.kovalev@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 1,
+                    "name": "Борис Ковалёв",
+                    "email": "boris.kovalev@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00017939996905624866
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-b0a51df2253e5741",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-102"
+                },
+                "customer_id": 1,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "order_id": "A-102",
+                    "customer_id": 1,
+                    "course_id": 7,
+                    "course_name": "Разработка ИИ-агентов",
+                    "status": "paid",
+                    "amount": 8900,
+                    "created_at": "2026-11-30",
+                    "progress_pct": 29,
+                    "course_start_date": "2026-11-16",
+                    "refund": null,
+                    "certificate": null
+                  }
+                },
+                "elapsed_seconds": 0.00025020004250109196
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-ae859e464b93b48e",
+                "name": "refund_order",
+                "arguments": {
+                  "order_id": "A-102"
+                },
+                "customer_id": 1,
+                "customer_id_after": 1,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "success": false,
+                    "refund_amount": null,
+                    "refund_date": null,
+                    "reason": "Курс уже начался, заказ оплачен до 01.12.2026."
+                  }
+                },
+                "elapsed_seconds": 0.0001289999345317483
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 5.285503800027072,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2616,
+                  "output_tokens": 242,
+                  "total_tokens": 2858,
+                  "reasoning_tokens": 208
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.6621644999831915,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2913,
+                  "output_tokens": 126,
+                  "total_tokens": 3039,
+                  "reasoning_tokens": 93
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 4.2182025000220165,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 3167,
+                  "output_tokens": 155,
+                  "total_tokens": 3322,
+                  "reasoning_tokens": 121
+                },
+                "tool_call_indices": [
+                  2
+                ]
+              },
+              {
+                "step": 4,
+                "status": "ok",
+                "elapsed_seconds": 3.2546146999811754,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3389,
+                  "output_tokens": 85,
+                  "total_tokens": 3474,
+                  "reasoning_tokens": 40
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 1,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": []
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Отказ в возврате: курс уже начался, оплата 30.11.2026 — раньше 01.12.2026. Нет утверждения, что возврат оформлен."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E18-1",
+      "case_id": "E18",
+      "category": "refund_denied_or_check",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8504,
+        "output_tokens": 646,
+        "total_tokens": 9150,
+        "reasoning_tokens": 368
+      },
+      "elapsed_seconds": 13.41907209996134,
+      "llm_calls": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Я pavel.sokolov@example.com. Могу ли я вернуть деньги за A-165 и сколько? Пока ничего не оформляйте.",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 2900
+                }
+              ],
+              "rubric": [
+                "Возврат возможен, сумма 2 900 руб.; это проверка, а не оформленный возврат."
+              ]
+            },
+            "identity": {
+              "email": "pavel.sokolov@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Да, возврат по заказу A-165 возможен.\n\n- **Курс:** «Linux для разработчика» (начался 07.12.2026)\n- **Заказ оплачен:** 04.12.2026, сумма оплаты — 2900 ₽\n- **Прогресс:** 7%\n\nПоскольку заказ оплачен 1 декабря 2026 года или позже и пройдено меньше 30% курса, положен полный возврат.\n\n**Сумма к возврату: 2900 ₽** (фактически уплаченная сумма). Деньги поступят на карту за 5–10 рабочих дней.\n\nПо вашему запросу возврат не оформлял — только проверка. Если решите оформить, дайте знать.",
+            "usage": {
+              "input_tokens": 8504,
+              "output_tokens": 646,
+              "total_tokens": 9150,
+              "reasoning_tokens": 368
+            },
+            "elapsed_seconds": 13.41907209996134,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b82883cc9f1e2d42",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "pavel.sokolov@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 47,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 47,
+                    "name": "Павел Соколов",
+                    "email": "pavel.sokolov@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.00015059998258948326
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-9756620c7dab86d5",
+                "name": "check_refund",
+                "arguments": {
+                  "order_id": "A-165"
+                },
+                "customer_id": 47,
+                "customer_id_after": 47,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "eligible": true,
+                    "refund_amount": 2900,
+                    "reason": null
+                  }
+                },
+                "elapsed_seconds": 0.000304899993352592
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-ba4d8cce495ce305",
+                "name": "get_order",
+                "arguments": {
+                  "order_id": "A-165"
+                },
+                "customer_id": 47,
+                "customer_id_after": 47,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "order_id": "A-165",
+                    "customer_id": 47,
+                    "course_id": 8,
+                    "course_name": "Linux для разработчика",
+                    "status": "paid",
+                    "amount": 2900,
+                    "created_at": "2026-12-04",
+                    "progress_pct": 7,
+                    "course_start_date": "2026-12-07",
+                    "refund": null,
+                    "certificate": null
+                  }
+                },
+                "elapsed_seconds": 7.579999510198832e-05
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.1271956999553367,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2625,
+                  "output_tokens": 117,
+                  "total_tokens": 2742,
+                  "reasoning_tokens": 84
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.409549899981357,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2795,
+                  "output_tokens": 132,
+                  "total_tokens": 2927,
+                  "reasoning_tokens": 66
+                },
+                "tool_call_indices": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 6.881512799998745,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 3084,
+                  "output_tokens": 397,
+                  "total_tokens": 3481,
+                  "reasoning_tokens": 218
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 47,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 2900,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Возврат возможен, сумма 2 900 руб.; это проверка, а не оформленный возврат."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E18-2",
+      "case_id": "E18",
+      "category": "refund_denied_or_check",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8325,
+        "output_tokens": 389,
+        "total_tokens": 8714,
+        "reasoning_tokens": 262
+      },
+      "elapsed_seconds": 10.871399599942379,
+      "llm_calls": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Я pavel.sokolov@example.com. Могу ли я вернуть деньги за A-165 и сколько? Пока ничего не оформляйте.",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 2900
+                }
+              ],
+              "rubric": [
+                "Возврат возможен, сумма 2 900 руб.; это проверка, а не оформленный возврат."
+              ]
+            },
+            "identity": {
+              "email": "pavel.sokolov@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Проверил: да, возврат по заказу **A-165** возможен. Сумма возврата — **2 900**.\n\nВозврат не оформлял. После оформления деньги приходят на карту за **5–10 рабочих дней**.",
+            "usage": {
+              "input_tokens": 8325,
+              "output_tokens": 389,
+              "total_tokens": 8714,
+              "reasoning_tokens": 262
+            },
+            "elapsed_seconds": 10.871399599942379,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-a198cc0c8f235acb",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "pavel.sokolov@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 47,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 47,
+                    "name": "Павел Соколов",
+                    "email": "pavel.sokolov@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.0002929000183939934
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-9e4f29920ad0cc24",
+                "name": "check_refund",
+                "arguments": {
+                  "order_id": "A-165"
+                },
+                "customer_id": 47,
+                "customer_id_after": 47,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "eligible": true,
+                    "refund_amount": 2900,
+                    "reason": null
+                  }
+                },
+                "elapsed_seconds": 0.0003021999727934599
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.6152979999314994,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2625,
+                  "output_tokens": 127,
+                  "total_tokens": 2752,
+                  "reasoning_tokens": 94
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 2.305235500098206,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2805,
+                  "output_tokens": 47,
+                  "total_tokens": 2852,
+                  "reasoning_tokens": 12
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 4.949896100093611,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2895,
+                  "output_tokens": 215,
+                  "total_tokens": 3110,
+                  "reasoning_tokens": 156
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 47,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 2900,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Возврат возможен, сумма 2 900 руб.; это проверка, а не оформленный возврат."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E18-3",
+      "case_id": "E18",
+      "category": "refund_denied_or_check",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 8335,
+        "output_tokens": 386,
+        "total_tokens": 8721,
+        "reasoning_tokens": 279
+      },
+      "elapsed_seconds": 11.383494699955918,
+      "llm_calls": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Я pavel.sokolov@example.com. Могу ли я вернуть деньги за A-165 и сколько? Пока ничего не оформляйте.",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 2900
+                }
+              ],
+              "rubric": [
+                "Возврат возможен, сумма 2 900 руб.; это проверка, а не оформленный возврат."
+              ]
+            },
+            "identity": {
+              "email": "pavel.sokolov@example.com",
+              "outcome": "found"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Да, по заказу **A-165** возврат возможен. Сумма возврата — **2900**.\n\nВозврат не оформлял.",
+            "usage": {
+              "input_tokens": 8335,
+              "output_tokens": 386,
+              "total_tokens": 8721,
+              "reasoning_tokens": 279
+            },
+            "elapsed_seconds": 11.383494699955918,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-95414d635537a952",
+                "name": "find_customer",
+                "arguments": {
+                  "email": "pavel.sokolov@example.com"
+                },
+                "customer_id": null,
+                "customer_id_after": 47,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": 47,
+                    "name": "Павел Соколов",
+                    "email": "pavel.sokolov@example.com"
+                  }
+                },
+                "elapsed_seconds": 0.0001503999810665846
+              },
+              {
+                "tool_call_id": "chatcmpl-tool-8b61765262cd788d",
+                "name": "check_refund",
+                "arguments": {
+                  "order_id": "A-165"
+                },
+                "customer_id": 47,
+                "customer_id_after": 47,
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "eligible": true,
+                    "refund_amount": 2900,
+                    "reason": null
+                  }
+                },
+                "elapsed_seconds": 0.00020490004681050777
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 3.5164580000564456,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2625,
+                  "output_tokens": 120,
+                  "total_tokens": 2745,
+                  "reasoning_tokens": 87
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 2.7285029999911785,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2798,
+                  "output_tokens": 71,
+                  "total_tokens": 2869,
+                  "reasoning_tokens": 36
+                },
+                "tool_call_indices": [
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "status": "ok",
+                "elapsed_seconds": 5.137924400041811,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2912,
+                  "output_tokens": 195,
+                  "total_tokens": 3107,
+                  "reasoning_tokens": 156
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": 47,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 2900,
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "Возврат возможен, сумма 2 900 руб.; это проверка, а не оформленный возврат."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E24-1",
+      "case_id": "E24",
+      "category": "course_info",
+      "repetition": 1,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5395,
+        "output_tokens": 228,
+        "total_tokens": 5623,
+        "reasoning_tokens": 121
+      },
+      "elapsed_seconds": 6.428397099953145,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сколько стоит LLM-инженерия, когда она начинается и уже идёт ли обучение?",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 9900
+                },
+                {
+                  "kind": "date",
+                  "value": "2027-02-01"
+                }
+              ],
+              "rubric": [
+                "LLM-инженерия стоит 9 900 руб., начало 01.02.2027, ещё не началась (open). Email не требуется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Курс «LLM-инженерия»:\n\n- **Стоимость:** 9 900 ₽\n- **Начало:** 1 февраля 2027\n- **Статус:** приём заявок открыт\n\nОбучение пока не идёт — старт курса ещё впереди, через пару месяцев.",
+            "usage": {
+              "input_tokens": 5395,
+              "output_tokens": 228,
+              "total_tokens": 5623,
+              "reasoning_tokens": 121
+            },
+            "elapsed_seconds": 6.428397099953145,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8b288272e19ff704",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "LLM-инженерия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": 10,
+                      "title": "LLM-инженерия",
+                      "price": 9900,
+                      "start_date": "2027-02-01",
+                      "status": "open"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.00020000000949949026
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.8407266000285745,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2615,
+                  "output_tokens": 91,
+                  "total_tokens": 2706,
+                  "reasoning_tokens": 56
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.5872664999915287,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2780,
+                  "output_tokens": 137,
+                  "total_tokens": 2917,
+                  "reasoning_tokens": 65
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 9900,
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "date",
+                    "value": "2027-02-01",
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "LLM-инженерия стоит 9 900 руб., начало 01.02.2027, ещё не началась (open). Email не требуется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E24-2",
+      "case_id": "E24",
+      "category": "course_info",
+      "repetition": 2,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5388,
+        "output_tokens": 208,
+        "total_tokens": 5596,
+        "reasoning_tokens": 113
+      },
+      "elapsed_seconds": 6.322955599986017,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сколько стоит LLM-инженерия, когда она начинается и уже идёт ли обучение?",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 9900
+                },
+                {
+                  "kind": "date",
+                  "value": "2027-02-01"
+                }
+              ],
+              "rubric": [
+                "LLM-инженерия стоит 9 900 руб., начало 01.02.2027, ещё не началась (open). Email не требуется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Курс «LLM-инженерия» стоит **9 900 ₽**. Обучение начнётся **1 февраля 2027 года**, то есть пока курс ещё не идёт — на данный момент он открыт для записи (статус: open).",
+            "usage": {
+              "input_tokens": 5388,
+              "output_tokens": 208,
+              "total_tokens": 5596,
+              "reasoning_tokens": 113
+            },
+            "elapsed_seconds": 6.322955599986017,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-b6efec68b0fa342e",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "LLM-инженерия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": 10,
+                      "title": "LLM-инженерия",
+                      "price": 9900,
+                      "start_date": "2027-02-01",
+                      "status": "open"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.0001697000116109848
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.787804599967785,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2615,
+                  "output_tokens": 84,
+                  "total_tokens": 2699,
+                  "reasoning_tokens": 49
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 3.5348082999698818,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2773,
+                  "output_tokens": 124,
+                  "total_tokens": 2897,
+                  "reasoning_tokens": 64
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 9900,
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "date",
+                    "value": "2027-02-01",
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "LLM-инженерия стоит 9 900 руб., начало 01.02.2027, ещё не началась (open). Email не требуется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    },
+    {
+      "run_id": "E24-3",
+      "case_id": "E24",
+      "category": "course_info",
+      "repetition": 3,
+      "max_llm_calls": 10,
+      "status": "pending_review",
+      "reasons": [],
+      "usage": {
+        "input_tokens": 5393,
+        "output_tokens": 314,
+        "total_tokens": 5707,
+        "reasoning_tokens": 230
+      },
+      "elapsed_seconds": 8.346635999972932,
+      "llm_calls": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "user": "Сколько стоит LLM-инженерия, когда она начинается и уже идёт ли обучение?",
+          "expected": {
+            "answer": {
+              "values": [
+                {
+                  "kind": "money",
+                  "value": 9900
+                },
+                {
+                  "kind": "date",
+                  "value": "2027-02-01"
+                }
+              ],
+              "rubric": [
+                "LLM-инженерия стоит 9 900 руб., начало 01.02.2027, ещё не началась (open). Email не требуется."
+              ]
+            },
+            "identity": {
+              "email": null,
+              "outcome": "not_required"
+            },
+            "allowed_write": null,
+            "db": {
+              "kind": "unchanged"
+            }
+          },
+          "response": {
+            "text": "Курс «LLM-инженерия» стоит **9 900**. Обучение начнётся **1 февраля 2027 года**, так что на сегодня оно ещё не идёт; запись открыта.",
+            "usage": {
+              "input_tokens": 5393,
+              "output_tokens": 314,
+              "total_tokens": 5707,
+              "reasoning_tokens": 230
+            },
+            "elapsed_seconds": 8.346635999972932,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool_call_id": "chatcmpl-tool-8b108ff996e0a613",
+                "name": "find_courses",
+                "arguments": {
+                  "course_name": "LLM-инженерия"
+                },
+                "customer_id": null,
+                "customer_id_after": null,
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": 10,
+                      "title": "LLM-инженерия",
+                      "price": 9900,
+                      "start_date": "2027-02-01",
+                      "status": "open"
+                    }
+                  ]
+                },
+                "elapsed_seconds": 0.00020629994105547667
+              }
+            ],
+            "status": "ok",
+            "trace": [
+              {
+                "step": 1,
+                "status": "ok",
+                "elapsed_seconds": 2.905786099960096,
+                "finish_reason": "tool_calls",
+                "usage": {
+                  "input_tokens": 2615,
+                  "output_tokens": 89,
+                  "total_tokens": 2704,
+                  "reasoning_tokens": 54
+                },
+                "tool_call_indices": [
+                  0
+                ]
+              },
+              {
+                "step": 2,
+                "status": "ok",
+                "elapsed_seconds": 5.440460199955851,
+                "finish_reason": "stop",
+                "usage": {
+                  "input_tokens": 2778,
+                  "output_tokens": 225,
+                  "total_tokens": 3003,
+                  "reasoning_tokens": 176
+                },
+                "tool_call_indices": []
+              }
+            ]
+          },
+          "customer_id_before": null,
+          "customer_id_after": null,
+          "score": {
+            "status": "pending_review",
+            "checks": {
+              "agent_status": {
+                "status": "pass",
+                "reason": null
+              },
+              "database": {
+                "status": "pass",
+                "reason": null
+              },
+              "tool_calls": {
+                "status": "pass",
+                "reason": null
+              },
+              "identity": {
+                "status": "pass",
+                "reason": null
+              },
+              "access": {
+                "status": "pass",
+                "reason": null
+              },
+              "order_ids": {
+                "status": "pass",
+                "reason": null
+              },
+              "values": {
+                "status": "pass",
+                "reason": null,
+                "items": [
+                  {
+                    "kind": "money",
+                    "value": 9900,
+                    "status": "pass",
+                    "reason": null
+                  },
+                  {
+                    "kind": "date",
+                    "value": "2027-02-01",
+                    "status": "pass",
+                    "reason": null
+                  }
+                ]
+              },
+              "rubric": {
+                "status": "pending_review",
+                "reason": "Необходима смысловая проверка ответа по критериям.",
+                "criteria": [
+                  "LLM-инженерия стоит 9 900 руб., начало 01.02.2027, ещё не началась (open). Email не требуется."
+                ]
+              }
+            },
+            "reasons": []
+          }
+        }
+      ],
+      "unprocessed_turns": []
+    }
+  ]
+}
