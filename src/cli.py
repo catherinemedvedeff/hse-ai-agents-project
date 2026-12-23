@@ -1,18 +1,23 @@
 """Интерактивный запуск агента поддержки магазина."""
 
+import argparse
 import sqlite3
 import sys
 from contextlib import closing
 
 from .agent import Agent
 from .config import ConfigError, load_config
-from .database import DB_PATH, connect_database
+from .database import DB_PATH, connect_database, create_database
 from .llm import LLMClient
 
 
 def main() -> int:
-    """Запустить диалог с агентом на существующей рабочей БД."""
-    if not DB_PATH.is_file():
+    """Запустить диалог с агентом на файловой или временной БД."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--memory", action="store_true", help="Создать независимую БД в памяти на время диалога.")
+    args = parser.parse_args()
+
+    if not args.memory and not DB_PATH.is_file():
         print("Рабочая база данных отсутствует. Выполните команду инициализации:")
         print("uv run --locked python -m src.database")
         return 1
@@ -34,9 +39,12 @@ def main() -> int:
 
     with closing(client):
         try:
-            connection = connect_database()
-        except sqlite3.Error:
-            print("Не удалось подключиться к рабочей базе данных.")
+            connection = create_database(":memory:") if args.memory else connect_database()
+        except (sqlite3.Error, OSError):
+            if args.memory:
+                print("Не удалось создать временную базу данных.")
+            else:
+                print("Не удалось подключиться к рабочей базе данных.")
             return 1
 
         with closing(connection):

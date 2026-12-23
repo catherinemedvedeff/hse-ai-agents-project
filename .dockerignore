@@ -1,0 +1,35 @@
+# Разрешённый набор файлов для сборки; остальной репозиторий исключён.
+**
+!pyproject.toml
+!uv.lock
+!src/
+src/**
+!src/*.py
+!prompts/
+prompts/**
+!prompts/system.md
+!data/
+data/**
+!data/shop.sql
+!data/courses.md
+!data/rules.md
+!scripts/
+scripts/**
+!scripts/check_sandbox.py
+
+# Локальные секреты, среды, БД и кеши дополнительно исключены.
+**/.env
+**/.env.*
+**/*.env
+**/.git
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/artifacts

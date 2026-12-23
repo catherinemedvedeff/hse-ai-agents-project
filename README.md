@@ -24,7 +24,8 @@
 | `src/tools.py` | Схемы, валидация и исполнение девяти инструментов |
 | `src/rag.py` | Разбиение Markdown-документов и поиск по ним через SQLite FTS5 |
 | `src/llm.py` | Клиент LLM и статистика запросов |
-| `src/agent.py`, `src/cli.py` | Агентский цикл и консольный интерфейс |
+| `src/agent.py`, `src/cli.py` | Агентский цикл и консольный интерфейс с режимом БД в памяти |
+| `Dockerfile`, `.dockerignore` | Сборка изолированного образа и разрешённые файлы сборки |
 | `prompts/system.md` | Системный промпт |
 | `data/` | Исходные учебные материалы и локальная рабочая БД `shop.db` |
 | `evals/dataset.jsonl` | 35 eval-сценариев |
@@ -32,6 +33,7 @@
 | `evals/security.jsonl` | Шесть сценариев проверки prompt injection и контрольных операций |
 | `evals/rag.jsonl` | Восемь сценариев оценки ответов по учебным документам |
 | `scripts/check_rag.py` | Диагностика качества поиска без обращения к LLM |
+| `scripts/check_sandbox.py` | Автономная проверка ограничений Linux-контейнера |
 | `evals/scorers.py`, `evals/runner.py`, `evals/report.py` | Проверки, запуск экспериментов и расчёт метрик |
 | `tests/` | Автоматические тесты |
 | `artifacts/evals/` | Зафиксированные результаты baseline, эксперимента с трейсами и смысловой оценки |
@@ -80,6 +82,80 @@ uv run --locked python -m src.cli
 ```
 
 Для завершения диалога введите `/exit`.
+
+## Docker-песочница
+
+Образ собирается на базе `python:3.12-slim` в два этапа. `uv` устанавливает зафиксированные в `uv.lock` рабочие зависимости в `/opt/venv`. В конечный образ копируются только это окружение, исходный код, промпт, три исходных файла магазина и диагностический скрипт. Контейнер запускается от UID/GID 10001, зависимости при запуске уже установлены.
+
+Режим `--memory` создаёт БД из `data/shop.sql` на время диалога. Изменения заказов, возвратов и сертификатов доступны в рамках сессии, а после её завершения теряются. Локальный запуск без аргументов использует рабочую файловую БД.
+
+```bash
+uv run --locked python -m src.cli --memory
+```
+
+Для сборки и запуска из корня проекта требуется Docker с поддержкой Linux-контейнеров.
+
+```bash
+docker build -t ai-agents-project .
+```
+
+Запуск агента с настроенным локальным `.env`.
+
+```bash
+docker run --rm -it --env-file .env --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m --cap-drop=ALL --security-opt no-new-privileges=true --memory=512m --cpus=1 --pids-limit=64 ai-agents-project
+```
+
+В этом режиме используется сетевое подключение для удалённой LLM. Исходящие соединения дополнительно не ограничены. API-ключ и параметры подключения передаются процессу контейнера через переменные окружения `--env-file .env`. Файл `.env` не копируется в образ.
+
+| Ограничение | Настройка |
+|---|---|
+| Файловая система образа только для чтения | `--read-only` |
+| Временная файловая область | `/tmp` в tmpfs, 64 МБ, `noexec,nosuid,nodev` |
+| Непривилегированный пользователь | `USER 10001:10001` |
+| Linux capabilities | `--cap-drop=ALL` |
+| Повышение привилегий | `no-new-privileges=true` |
+| Ресурсы | 512 МБ RAM, 1 CPU, 64 процесса |
+| Пользовательские каталоги хоста и Docker socket | Отсутствие монтирований |
+
+Автономная диагностика выполняется без сети и без параметров LLM.
+
+```bash
+docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m --cap-drop=ALL --security-opt no-new-privileges=true --memory=512m --cpus=1 --pids-limit=64 ai-agents-project python -m scripts.check_sandbox
+```
+
+Для проверки фактической конфигурации через `docker inspect` создайте контейнер с теми же ограничениями. Следующий блок PowerShell проверяет настройки, запускает диагностический скрипт и удаляет проверенный контейнер.
+
+```powershell
+$containerId = docker create --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m --cap-drop=ALL --security-opt no-new-privileges=true --memory=512m --cpus=1 --pids-limit=64 ai-agents-project python -m scripts.check_sandbox
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось создать контейнер' }
+try {
+    $info = @(docker inspect $containerId | ConvertFrom-Json)[0]
+    if ($LASTEXITCODE -ne 0 -or -not $info) { throw 'Ошибка docker inspect' }
+    $hostConfig = $info.HostConfig
+    $tmpOptions = $hostConfig.Tmpfs.'/tmp' -split ','
+    $checks = [ordered]@{
+        User = ($info.Config.User -eq '10001:10001')
+        ReadOnly = ($hostConfig.ReadonlyRootfs -eq $true)
+        Tmpfs = (@('rw','noexec','nosuid','nodev','size=64m' | Where-Object { $_ -notin $tmpOptions }).Count -eq 0)
+        CapDrop = ($hostConfig.CapDrop -contains 'ALL' -and @($hostConfig.CapAdd | Where-Object { $_ }).Count -eq 0)
+        NoNewPrivileges = (@($hostConfig.SecurityOpt | Where-Object { $_ -match '^no-new-privileges(?:[=:]true)?$' }).Count -gt 0)
+        Memory = ($hostConfig.Memory -eq 536870912)
+        CPU = ($hostConfig.NanoCpus -eq 1000000000)
+        Pids = ($hostConfig.PidsLimit -eq 64)
+        Network = ($hostConfig.NetworkMode -eq 'none')
+        NoHostMounts = (@($hostConfig.Binds | Where-Object { $_ }).Count -eq 0 -and @($info.Mounts | Where-Object { $_.Type -ne 'tmpfs' }).Count -eq 0)
+        NotPrivileged = ($hostConfig.Privileged -eq $false)
+    }
+    $checks
+    if ($checks.Values -contains $false) { throw 'Ограничения контейнера не подтверждены' }
+    docker start -a $containerId
+    if ($LASTEXITCODE -ne 0) { throw 'Диагностика в контейнере завершилась с ошибкой' }
+} finally {
+    docker rm $containerId | Out-Null
+}
+```
+
+На текущей машине Docker не обнаружен, поэтому сборка и экспериментальная проверка ограничений контейнера ожидают запуска в среде с Docker. Локальные проверки режима БД в памяти, возврата, сертификата и RAG пройдены, все 15 pytest-тестов успешны.
 
 ## Запуск eval
 
