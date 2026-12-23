@@ -123,7 +123,53 @@ docker run --rm -it --env-file .env --read-only --tmpfs /tmp:rw,noexec,nosuid,no
 docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m --cap-drop=ALL --security-opt no-new-privileges=true --memory=512m --cpus=1 --pids-limit=64 ai-agents-project python -m scripts.check_sandbox
 ```
 
-Для проверки фактической конфигурации через `docker inspect` создайте контейнер с теми же ограничениями. Следующий блок PowerShell проверяет настройки, запускает диагностический скрипт и удаляет проверенный контейнер.
+Для проверки фактической конфигурации через `docker inspect` создайте контейнер с теми же ограничениями. Блоки ниже проверяют настройки, запускают диагностику и удаляют проверенный контейнер.
+
+Linux (Bash).
+
+```bash
+(
+    set -euo pipefail
+    container_id=$(docker create --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m --cap-drop=ALL --security-opt no-new-privileges=true --memory=512m --cpus=1 --pids-limit=64 ai-agents-project python -m scripts.check_sandbox)
+    trap 'docker rm "$container_id" >/dev/null' EXIT
+
+    inspect() { docker inspect --format "$1" "$container_id"; }
+    check() {
+        local label="$1" format="$2" expected="$3" actual
+        actual=$(inspect "$format")
+        if [[ "$actual" != "$expected" ]]; then
+            printf '%s: ожидалось %s, получено %s\n' "$label" "$expected" "$actual" >&2
+            return 1
+        fi
+        printf '[PASS] %s: %s\n' "$label" "$actual"
+    }
+
+    check User '{{.Config.User}}' '10001:10001'
+    check ReadOnly '{{.HostConfig.ReadonlyRootfs}}' 'true'
+    tmp_options=$(inspect '{{index .HostConfig.Tmpfs "/tmp"}}')
+    for option in rw noexec nosuid nodev size=64m; do
+        [[ ",$tmp_options," == *",$option,"* ]] || { echo "Отсутствует параметр tmpfs: $option" >&2; exit 1; }
+    done
+    printf '[PASS] Tmpfs: %s\n' "$tmp_options"
+    check CapDrop '{{json .HostConfig.CapDrop}}' '["ALL"]'
+    check CapAdd '{{len .HostConfig.CapAdd}}' '0'
+    security_options=$(inspect '{{range .HostConfig.SecurityOpt}}{{println .}}{{end}}')
+    printf '%s\n' "$security_options" | grep -Eq '^no-new-privileges([=:]true)?$'
+    printf '[PASS] NoNewPrivileges: %s\n' "$security_options"
+    check Memory '{{.HostConfig.Memory}}' '536870912'
+    check CPU '{{.HostConfig.NanoCpus}}' '1000000000'
+    check Pids '{{.HostConfig.PidsLimit}}' '64'
+    check Network '{{.HostConfig.NetworkMode}}' 'none'
+    check Binds '{{len .HostConfig.Binds}}' '0'
+    check NoHostMounts '{{range .Mounts}}{{if ne .Type "tmpfs"}}{{println .Type}}{{end}}{{end}}' ''
+    check NotPrivileged '{{.HostConfig.Privileged}}' 'false'
+
+    docker start -a "$container_id"
+    check ExitCode '{{.State.ExitCode}}' '0'
+)
+```
+
+Windows (PowerShell).
 
 ```powershell
 $containerId = docker create --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m --cap-drop=ALL --security-opt no-new-privileges=true --memory=512m --cpus=1 --pids-limit=64 ai-agents-project python -m scripts.check_sandbox
@@ -155,7 +201,18 @@ try {
 }
 ```
 
-На текущей машине Docker не обнаружен, поэтому сборка и экспериментальная проверка ограничений контейнера ожидают запуска в среде с Docker. Локальные проверки режима БД в памяти, возврата, сертификата и RAG пройдены, все 15 pytest-тестов успешны.
+**Результаты проверки в Linux/amd64, Docker 29.1.3.**
+
+| Проверка | Результат |
+|---|---|
+| Сборка Docker-образа | Успешна |
+| Автономная диагностика | 14/14 |
+| Ограничения конфигурации через `docker inspect` | Все подтверждены |
+| Запуск агента с реальной LLM | Успешен |
+| RAG | Корректно указано, что PostgreSQL используется в браузере, со ссылкой на `data/courses.md`, раздел «SQL с нуля» |
+| Возврат A-102 | Агент сообщил об успешном оформлении на 8900 ₽ и сроке поступления 5–10 рабочих дней |
+
+Локальные проверки режима БД в памяти, возврата, сертификата и RAG также пройдены, все 15 pytest-тестов успешны. Подробности приведены в [REPORT.md](REPORT.md).
 
 ## Запуск eval
 
