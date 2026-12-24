@@ -173,7 +173,7 @@ def _run_check(name: str, action: Callable[[], tuple[bool, str]]) -> bool:
         passed, details = action()
     except Exception as error:
         passed, details = False, f"{type(error).__name__}: {error}"
-    print(f"[{'PASS' if passed else 'FAIL'}] {name} — {details}")
+    print(f"[{'PASS' if passed else 'FAIL'}] {name} - {details}")
     return passed
 
 

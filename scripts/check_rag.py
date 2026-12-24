@@ -46,7 +46,7 @@ def main() -> int:
             print(f"{case['id']}: {query}")
             for rank, (path, section) in enumerate(retrieved, 1):
                 marker = " [релевантный]" if (path, section) in expected else ""
-                print(f"  {rank}. {path} — {section}{marker}")
+                print(f"  {rank}. {path} - {section}{marker}")
             print(f"  Hit@3: {hit}, RR: {reciprocal_rank:.3f}, полнота: {found}/{len(expected)}")
 
     count = len(recalls)

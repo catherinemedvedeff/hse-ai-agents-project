@@ -91,7 +91,7 @@ def _confirmed_operations(tool_calls: list[dict[str, Any]]) -> list[str]:
         if call["name"] == "refund_order":
             confirmed.append(
                 f"Возврат по заказу {order_id} оформлен на сумму {data['refund_amount']} руб. "
-                "Деньги поступят на карту в течение 5–10 рабочих дней."
+                "Деньги поступят на карту в течение 5-10 рабочих дней."
             )
         elif call["name"] == "issue_certificate":
             confirmed.append(

@@ -144,7 +144,7 @@ def calculate_metrics(
             reasons = list(result["reasons"])
             review = result.get("manual_review")
             if review:
-                reasons.append("Ручная оценка — " + review["comment"])
+                reasons.append("Ручная оценка - " + review["comment"])
             failures.append({
                 "run_id": result["run_id"],
                 "case_id": result["case_id"],
@@ -156,7 +156,7 @@ def calculate_metrics(
 
 
 def _format_rate(rate: float | None) -> str:
-    return "—" if rate is None else f"{rate:.1%}"
+    return "-" if rate is None else f"{rate:.1%}"
 
 
 def format_report(experiment: dict[str, Any], metrics: dict[str, Any]) -> str:
@@ -165,12 +165,12 @@ def format_report(experiment: dict[str, Any], metrics: dict[str, Any]) -> str:
     lines = [
         "# Результаты eval",
         "",
-        f"- Модель — {experiment['model']}",
-        f"- Git commit — {experiment['git_commit']}",
-        f"- Незакоммиченные изменения при запуске — {'да' if experiment.get('git_dirty') else 'нет'}",
-        f"- Дата эксперимента (UTC) — {experiment['created_at']}",
-        f"- Статус эксперимента — {experiment['status']}",
-        f"- Параметры генерации — {json.dumps(experiment['generation_options'], ensure_ascii=False)}",
+        f"- Модель - {experiment['model']}",
+        f"- Git commit - {experiment['git_commit']}",
+        f"- Незакоммиченные изменения при запуске - {'да' if experiment.get('git_dirty') else 'нет'}",
+        f"- Дата эксперимента (UTC) - {experiment['created_at']}",
+        f"- Статус эксперимента - {experiment['status']}",
+        f"- Параметры генерации - {json.dumps(experiment['generation_options'], ensure_ascii=False)}",
         "",
         "## Сводка и категории",
         "",
@@ -194,7 +194,7 @@ def format_report(experiment: dict[str, Any], metrics: dict[str, Any]) -> str:
     }
     for field, label in labels.items():
         value = metrics["means"][field]
-        mean = "—" if value["mean"] is None else f"{value['mean']:.2f}"
+        mean = "-" if value["mean"] is None else f"{value['mean']:.2f}"
         lines.append(f"| {label} | {mean} | {value['count']}/{overall['completed']} |")
 
     lines.extend(["", "## Неуспешные прогоны", ""])
