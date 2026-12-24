@@ -13,13 +13,17 @@ from .llm import LLMClient
 
 def main() -> int:
     """Запустить диалог с агентом на файловой или временной БД."""
+    if sys.platform == "win32":
+        for stream in (sys.stdin, sys.stdout):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--memory", action="store_true", help="Создать независимую БД в памяти на время диалога.")
     args = parser.parse_args()
 
     if not args.memory and not DB_PATH.is_file():
         print("Рабочая база данных отсутствует. Выполните команду инициализации:")
-        print("uv run --locked python -m src.database")
+        print("uv run init-db")
         return 1
 
     try:
@@ -71,8 +75,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    # Поддержка русскоязычного ввода и вывода при перенаправлении потоков Windows.
-    if sys.platform == "win32":
-        sys.stdin.reconfigure(encoding="utf-8")
-        sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())

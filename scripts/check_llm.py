@@ -1,7 +1,8 @@
-"""Базовые проверки реального API. Запуск через uv run python -m scripts.check_llm."""
+"""Базовые проверки реального API. Запуск через uv run check-llm."""
 
 import argparse
 import json
+import sys
 from dataclasses import asdict
 
 from src.config import ConfigError, load_config
@@ -65,6 +66,10 @@ def summary(response: LLMResponse) -> dict:
 
 
 def main() -> int:
+    if sys.platform == "win32":
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--thinking-options",

@@ -208,6 +208,10 @@ def format_report(experiment: dict[str, Any], metrics: dict[str, Any]) -> str:
 
 
 def main() -> int:
+    if sys.platform == "win32":
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True, help="Файл результатов эксперимента")
     parser.add_argument("--reviews", type=Path, help="JSON-файл ручных оценок")
@@ -224,7 +228,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    if sys.platform == "win32":
-        sys.stdout.reconfigure(encoding="utf-8")
-        sys.stderr.reconfigure(encoding="utf-8")
     raise SystemExit(main())

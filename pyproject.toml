@@ -8,6 +8,23 @@ dependencies = [
     "python-dotenv>=1.2.4",
 ]
 
+[project.scripts]
+init-db = "src.database:main"
+agent = "src.cli:main"
+eval-run = "evals.runner:main"
+eval-report = "evals.report:main"
+check-llm = "scripts.check_llm:main"
+check-rag = "scripts.check_rag:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src", "evals", "scripts"]
+namespaces = true
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",

@@ -8,6 +8,8 @@ from src.rag import search_documents
 
 
 def main() -> int:
+    if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     cases = load_dataset(PROJECT_ROOT / "evals" / "rag.jsonl")
     hit_count = 0
     reciprocal_ranks = []
@@ -57,7 +59,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    if sys.platform == "win32":
-        sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())
 

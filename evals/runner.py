@@ -451,6 +451,10 @@ def _parse_generation_options(value: str) -> dict[str, Any]:
 
 
 def main() -> int:
+    if sys.platform == "win32":
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=3, help="Количество повторов сценария")
     parser.add_argument("--case", action="extend", nargs="+", help="Идентификаторы сценариев")
@@ -499,7 +503,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    if sys.platform == "win32":
-        sys.stdout.reconfigure(encoding="utf-8")
-        sys.stderr.reconfigure(encoding="utf-8")
     raise SystemExit(main())
